@@ -1,6 +1,8 @@
 @extends('layouts.appweb')
 
 @section('title', 'Mantenimiento - ' . ($empresa->nombre ?? 'Mi Empresa'))
+@section('meta_title', 'Mantenimiento - ' . ($empresa->nombre ?? 'Mi Empresa'))
+@section('meta_description', strip_tags($config['mensaje_mantenimiento'] ?? 'Estamos realizando tareas de mantenimiento. Vuelve a visitarnos en unos minutos.'))
 
 @section('content')
 

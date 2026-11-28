@@ -13,6 +13,7 @@ use App\Http\Controllers\App\ServiceController;
 use App\Http\Controllers\App\PortafolioController;
 use App\Http\Controllers\App\ProductoController;
 use App\Http\Controllers\App\SitemapController;
+use App\Models\Configuracion;
 
 /* SISTEMA ADMIN */
 use App\Http\Controllers\Admin\DashboardController;
@@ -83,7 +84,15 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/servicios', [ServiceController::class, 'index'])->name('services.index');
 Route::get('/servicios/{slug}', [ServiceController::class, 'show'])->name('services.show');
-Route::get('/mantenimiento', function () {return view('pages.errors.mantenimiento');})->name('mantenimiento');
+Route::get('/mantenimiento', function () {
+    $modoMantenimiento = Configuracion::where('clave', 'modo_mantenimiento')->value('valor');
+
+    if (!filter_var($modoMantenimiento, FILTER_VALIDATE_BOOLEAN)) {
+        abort(404);
+    }
+
+    return response()->view('pages.errors.mantenimiento', [], 503);
+})->name('mantenimiento');
 Route::get('/portafolio', [PortafolioController::class, 'index'])->name('portafolio.index');
 Route::get('/productos-shop', [ProductoController::class, 'index'])->name('productos.index');
 Route::get('/producto/{slug}', [ProductoController::class, 'show']) ->name('producto.show');

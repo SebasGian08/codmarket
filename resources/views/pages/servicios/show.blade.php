@@ -1,6 +1,16 @@
 @extends('layouts.appweb')
 
 @section('title', $service->nombre . ' - ' . ($empresa->nombre ?? 'Mi Empresa'))
+@php
+$seoServiceDescriptionSource = $service->descripcion_breve_portada ?: $service->descripcion;
+if (!$seoServiceDescriptionSource) {
+    $seoServiceDescriptionSource = strip_tags(html_entity_decode($service->content ?? ''));
+}
+$seoServiceDescription = mb_substr(preg_replace('/\s+/u', ' ', trim(strip_tags(html_entity_decode($seoServiceDescriptionSource)))), 0, 160);
+$seoServiceTitle = mb_substr($service->nombre . ' en Perú | Grupo Codware', 0, 60);
+@endphp
+@section('meta_title', $seoServiceTitle)
+@section('meta_description', $seoServiceDescription)
 
 @section('content')
 

@@ -1,6 +1,20 @@
 @extends('layouts.appweb')
 
-@section('title', $empresa->nombre ?? 'Mi Empresa')
+@php
+$brandName = trim($config['seo_author'] ?? '') ?: trim($empresa->nombre_comercial ?? '') ?: trim($empresa->nombre ?? '') ?: 'Mi Empresa';
+$homeSeoTitle = trim(strip_tags(html_entity_decode($config['home_meta_title'] ?? '')));
+$homeSeoDescription = trim(strip_tags(html_entity_decode($config['home_meta_description'] ?? '')));
+$homeH1 = trim(strip_tags(html_entity_decode($config['home_h1_title'] ?? '')));
+
+$homeSeoTitle = $homeSeoTitle ?: trim($config['seo_title'] ?? '') ?: $brandName;
+$homeSeoDescription = $homeSeoDescription ?: trim(strip_tags(html_entity_decode($config['seo_description'] ?? ''))) ?: 'Conoce los productos y servicios de ' . $brandName . '.';
+$homeH1 = $homeH1 ?: $brandName;
+@endphp
+
+@section('title', $homeSeoTitle)
+@section('meta_title', $homeSeoTitle)
+@section('meta_description', $homeSeoDescription)
+@section('meta_h1', $homeH1)
 
 @section('content')
 

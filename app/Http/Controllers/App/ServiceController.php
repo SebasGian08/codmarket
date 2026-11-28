@@ -10,8 +10,8 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        $service = Service::where('estado', 1)->ordenado()->get();
-        return view('pages.servicios.show', compact('service'));
+        $services = Service::where('estado', 1)->ordenado()->get();
+        return view('pages.servicios.index', compact('services'));
     }
 
     public function show($slug)

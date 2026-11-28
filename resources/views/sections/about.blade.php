@@ -11,9 +11,9 @@ $tipoNosotros = $config['seccion_nosotros_tipo'] ?? 'opcion_1';
                 <i class="bi bi-arrow-return-right" aria-hidden="true"></i>
             </span>
 
-            <h1>
+            <h2>
                 Impulsa tu <strong>empresa</strong> con estrategia y tecnología
-            </h1>
+            </h2>
 
             <p class="about-editorial-description">
                 {!! $empresa->descripcion_empresarial ?: ($empresa->descripcion ??
@@ -101,9 +101,9 @@ document.addEventListener('click', function (event) {
                 QUIÉNES SOMOS
             </span>
 
-            <h1>
+            <h2>
                 Sobre <strong>Nosotros</strong>
-            </h1>
+            </h2>
 
             <div class="about-line"></div>
 

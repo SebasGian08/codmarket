@@ -45,7 +45,11 @@ $hasContentBanner = $mostrarFormularioBanner && $banners->contains(function ($ba
                         @endif
 
                         @if($banner->titulo)
+                        @if($key === 0)
                         <h1 class="title">{!! nl2br(e($banner->titulo)) !!}</h1>
+                        @else
+                        <h2 class="title">{!! nl2br(e($banner->titulo)) !!}</h2>
+                        @endif
                         @endif
 
                         @if($banner->descripcion)
@@ -113,7 +117,11 @@ $hasContentBanner = $mostrarFormularioBanner && $banners->contains(function ($ba
                     @endif
 
                     @if($banner->titulo)
+                    @if($key === 0)
                     <h1 class="title" color>{!! nl2br(e($banner->titulo)) !!}</h1>
+                    @else
+                    <h2 class="title" color>{!! nl2br(e($banner->titulo)) !!}</h2>
+                    @endif
                     @endif
 
                     @if($banner->descripcion)

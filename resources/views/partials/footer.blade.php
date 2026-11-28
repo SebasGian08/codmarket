@@ -20,6 +20,7 @@ break;
 $mostrarBlogs = $config['home_mostrar_blogs'] ?? 1;
 $mostrarServicios = $config['home_mostrar_servicios'] ?? 1;
 $mostrarProductos = $config['web_mostrar_productos'] ?? 1;
+$serviciosFooter = collect($services ?? []);
 
 
 @endphp
@@ -62,6 +63,12 @@ $mostrarProductos = $config['web_mostrar_productos'] ?? 1;
                         <li><a href="{{ route('productos.index') }}">Productos</a></li>
                         @endif
                         <li><a href="{{ route('nosotros') }}">Nosotros</a></li>
+                        @if($mostrarServicios == 1)
+                        <li><a href="{{ route('services.index') }}">Servicios</a></li>
+                        @foreach($serviciosFooter->take(6) as $servicioFooter)
+                        <li><a href="{{ route('services.show', $servicioFooter->slug) }}">{{ $servicioFooter->nombre }}</a></li>
+                        @endforeach
+                        @endif
                         @if($mostrarBlogs == 1)
                         <li><a href="{{ route('blog.index') }}">Novedades</a></li>
                         @endif

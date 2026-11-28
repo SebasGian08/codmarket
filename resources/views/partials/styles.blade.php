@@ -2,14 +2,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<title>{!! $config['seo_title'] ?? 'Mi tienda online' !!}</title>
-<meta name="description" content="{!! $config['seo_description'] ?? '' !!}">
-<meta name="keywords" content="{{ $config['seo_keywords'] ?? '' }}">
-<meta name="author" content="{{ $config['seo_author'] ?? 'Sistema' }}">
-<meta property="og:site_name" content="{{ $config['seo_author'] ?? 'Mi tienda online' }}">
+@php
+    $seoTitleFromPage = trim($__env->yieldContent('meta_title'));
+    $seoDescriptionFromPage = trim($__env->yieldContent('meta_description'));
+    $brandName = trim($config['seo_author'] ?? '') ?: trim($empresa->nombre_comercial ?? '') ?: trim($empresa->nombre ?? '') ?: 'Mi Empresa';
+    $seoTitleFallback = $brandName;
+    $seoDescriptionFallback = trim(strip_tags(html_entity_decode($config['seo_description'] ?? '')));
+    $seoTitle = $seoTitleFromPage ?: trim(strip_tags(html_entity_decode($config['seo_title'] ?? $seoTitleFallback)));
+    $seoDescription = $seoDescriptionFromPage ?: $seoDescriptionFallback;
+
+    $seoTitle = mb_substr(preg_replace('/\s+/u', ' ', $seoTitle), 0, 60);
+    $seoDescription = mb_substr(preg_replace('/\s+/u', ' ', $seoDescription), 0, 160);
+@endphp
+
+<title>{{ $seoTitle }}</title>
+<meta name="description" content="{{ $seoDescription }}">
+<meta name="author" content="{{ $brandName }}">
+<meta property="og:site_name" content="{{ $brandName }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{!! $config['seo_title'] ?? '' !!}">
-<meta name="twitter:description" content="{!! $config['seo_description'] ?? '' !!}">
+<meta name="twitter:title" content="{{ $seoTitle }}">
+<meta name="twitter:description" content="{{ $seoDescription }}">
 <meta name="twitter:image" content="{{ asset($config['seo_image'] ?? 'assets/images/logo-principal.png') }}">
 
 <meta name="robots" content="{{ $config['seo_robots'] ?? 'index, follow' }}">
@@ -24,8 +36,8 @@
 @endif
 
 <!-- Open Graph -->
-<meta property="og:title" content="{!! $config['seo_title'] ?? '' !!}">
-<meta property="og:description" content="{!! $config['seo_description'] ?? '' !!}">
+<meta property="og:title" content="{{ $seoTitle }}">
+<meta property="og:description" content="{{ $seoDescription }}">
 <meta property="og:image" content="{{ asset($config['seo_image'] ?? 'assets/images/logo-principal.png') }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ url()->current() }}">
@@ -45,7 +57,7 @@
     $seoOrganization = array_filter([
         '@context' => 'https://schema.org',
         '@type' => 'Organization',
-        'name' => $config['seo_author'] ?? ($empresa->nombre ?? null),
+        'name' => $brandName,
         'url' => url('/'),
         'logo' => $seoLogo,
         'image' => $seoLogo,
@@ -60,7 +72,7 @@
     $seoWebsite = [
         '@context' => 'https://schema.org',
         '@type' => 'WebSite',
-        'name' => $config['seo_author'] ?? 'Mi tienda online',
+        'name' => $brandName,
         'url' => url('/'),
         'potentialAction' => [
             '@type' => 'SearchAction',
