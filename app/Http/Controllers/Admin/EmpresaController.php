@@ -54,6 +54,7 @@ class EmpresaController extends Controller
             $logoFooter = $this->subirImagenEmpresa($request, 'logo_footer', null);
 
             $favicon = $this->subirImagenEmpresa($request, 'favicon', null);
+            $indicadores = $this->indicadoresFromRequest($request);
 
             Empresa::create([
                 'nombre' => $request->nombre,
@@ -77,7 +78,11 @@ class EmpresaController extends Controller
                 'mision_empresarial' => $request->mision_empresarial,
                 'vision_empresarial' => $request->vision_empresarial,
 'valores_empresariales' => $request->valores_empresariales,
-                'empresa_indicadores' => json_encode($this->indicadoresFromRequest($request), JSON_UNESCAPED_UNICODE),
+                'indicador_1_icono' => $indicadores[0]['icono'] ?? null,
+                'indicador_2_icono' => $indicadores[1]['icono'] ?? null,
+                'indicador_3_icono' => $indicadores[2]['icono'] ?? null,
+                'indicador_4_icono' => $indicadores[3]['icono'] ?? null,
+                'empresa_indicadores' => json_encode($indicadores, JSON_UNESCAPED_UNICODE),
                 'empresa_ventajas' => json_encode($this->ventajasFromRequest($request), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request), JSON_UNESCAPED_UNICODE),
 
@@ -143,6 +148,7 @@ class EmpresaController extends Controller
             $imagenEmp = $this->subirImagenEmpresa($request, 'imagen_empresarial', $empresa->imagen_empresarial, $imagenesParaEliminar);
 
             $portadaEmp = $this->subirImagenEmpresa($request, 'portada_empresarial', $empresa->portada_empresarial, $imagenesParaEliminar);
+            $indicadores = $this->indicadoresFromRequest($request);
 
             $empresa->update([
                 'nombre' => $request->nombre,
@@ -166,7 +172,11 @@ class EmpresaController extends Controller
                 'mision_empresarial' => $request->mision_empresarial,
                 'vision_empresarial' => $request->vision_empresarial,
 'valores_empresariales' => $request->valores_empresariales,
-                'empresa_indicadores' => json_encode($this->indicadoresFromRequest($request), JSON_UNESCAPED_UNICODE),
+                'indicador_1_icono' => $indicadores[0]['icono'] ?? null,
+                'indicador_2_icono' => $indicadores[1]['icono'] ?? null,
+                'indicador_3_icono' => $indicadores[2]['icono'] ?? null,
+                'indicador_4_icono' => $indicadores[3]['icono'] ?? null,
+                'empresa_indicadores' => json_encode($indicadores, JSON_UNESCAPED_UNICODE),
                 'empresa_ventajas' => json_encode($this->ventajasFromRequest($request), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request, $empresa, $imagenesParaEliminar), JSON_UNESCAPED_UNICODE),
 
@@ -259,6 +269,7 @@ class EmpresaController extends Controller
                 return [
                     'valor' => $indicador['valor'] ?? '',
                     'titulo' => $indicador['titulo'] ?? '',
+                    'icono' => $indicador['icono'] ?? '',
                 ];
             })
             ->values()

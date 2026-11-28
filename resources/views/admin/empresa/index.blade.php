@@ -191,16 +191,22 @@
 
                         @php
                             $indicadores = $empresa->empresa_indicadores ?: [
-                                ['valor' => $empresa->indicador_1_valor ?? '+10', 'titulo' => $empresa->indicador_1_titulo ?? 'Años de experiencia'],
-                                ['valor' => $empresa->indicador_2_valor ?? '100%', 'titulo' => $empresa->indicador_2_titulo ?? 'Compromiso profesional'],
-                                ['valor' => $empresa->indicador_3_valor ?? '360°', 'titulo' => $empresa->indicador_3_titulo ?? 'Soluciones integrales'],
-                                ['valor' => $empresa->indicador_4_valor ?? 'ISO', 'titulo' => $empresa->indicador_4_titulo ?? 'Estándares internacionales'],
+                                ['valor' => $empresa->indicador_1_valor ?? '+10', 'titulo' => $empresa->indicador_1_titulo ?? 'Años de experiencia', 'icono' => 'bi bi-award'],
+                                ['valor' => $empresa->indicador_2_valor ?? '100%', 'titulo' => $empresa->indicador_2_titulo ?? 'Compromiso profesional', 'icono' => 'bi bi-people'],
+                                ['valor' => $empresa->indicador_3_valor ?? '360°', 'titulo' => $empresa->indicador_3_titulo ?? 'Soluciones integrales', 'icono' => 'bi bi-grid'],
+                                ['valor' => $empresa->indicador_4_valor ?? 'ISO', 'titulo' => $empresa->indicador_4_titulo ?? 'Estándares internacionales', 'icono' => 'bi bi-shield-check'],
                             ];
                         @endphp
 
                         <div class="row">
                             @foreach($indicadores as $index => $indicador)
                             <div class="col-md-3">
+                                @php
+                                    $iconoIndicador = $indicador['icono']
+                                        ?? $empresa->{"indicador_" . ($index + 1) . "_icono"}
+                                        ?? ['bi bi-award', 'bi bi-people', 'bi bi-grid', 'bi bi-shield-check'][$index]
+                                        ?? 'bi bi-graph-up-arrow';
+                                @endphp
                                 <div class="form-group">
                                     <label>Indicador {{ $index + 1 }} - Valor</label>
                                     <input type="text" name="indicadores[{{ $index }}][valor]" class="form-control"
@@ -210,6 +216,19 @@
                                     <label>Descripción</label>
                                     <input type="text" name="indicadores[{{ $index }}][titulo]" class="form-control"
                                         value="{{ $indicador['titulo'] ?? '' }}" maxlength="150">
+                                </div>
+                                <div class="form-group">
+                                    <label>Icono</label>
+                                    <select name="indicadores[{{ $index }}][icono]" class="form-control">
+                                        <option value="bi bi-award" {{ $iconoIndicador === 'bi bi-award' ? 'selected' : '' }}>Premio</option>
+                                        <option value="bi bi-people" {{ $iconoIndicador === 'bi bi-people' ? 'selected' : '' }}>Clientes</option>
+                                        <option value="bi bi-grid" {{ $iconoIndicador === 'bi bi-grid' ? 'selected' : '' }}>Proyectos</option>
+                                        <option value="bi bi-shield-check" {{ $iconoIndicador === 'bi bi-shield-check' ? 'selected' : '' }}>Soporte</option>
+                                        <option value="bi bi-clock" {{ $iconoIndicador === 'bi bi-clock' ? 'selected' : '' }}>Tiempo</option>
+                                        <option value="bi bi-graph-up-arrow" {{ $iconoIndicador === 'bi bi-graph-up-arrow' ? 'selected' : '' }}>Crecimiento</option>
+                                        <option value="bi bi-briefcase" {{ $iconoIndicador === 'bi bi-briefcase' ? 'selected' : '' }}>Experiencia</option>
+                                        <option value="bi bi-headset" {{ $iconoIndicador === 'bi bi-headset' ? 'selected' : '' }}>Atención</option>
+                                    </select>
                                 </div>
                             </div>
                             @endforeach
