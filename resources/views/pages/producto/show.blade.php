@@ -9,6 +9,7 @@
 @php
 $mostrarPrecio = $config['producto_mostrar_precio'] ?? 1;
 $mostrarMarca = $config['producto_mostrar_marca'] ?? 1;
+$mostrarFormularioDistribuidor = (int) ($config['producto_mostrar_formulario_distribuidor'] ?? 0) === 1;
 $variantesSelector = $variantes->map(function ($variante) {
 return [
 'id' => (int) $variante->id_variante,
@@ -279,6 +280,15 @@ return (int) $id;
                                 <i class="fab fa-whatsapp mr-2"></i> Solicitar Cotización
                             </a>
                         </li>
+                        @if($mostrarFormularioDistribuidor)
+                        <li>
+                            <a class="distributor-form-label" href="#modalDistribuidor" data-toggle="modal"
+                                role="button" aria-haspopup="dialog" aria-controls="modalDistribuidor">
+                                <i class="fas fa-handshake" aria-hidden="true"></i>
+                                Quiero ser distribuidor
+                            </a>
+                        </li>
+                        @endif
                         @if($producto->ficha_pdf)
                         <li>
                             <a href="{{ asset($producto->ficha_pdf) }}" class="btn-product-pdf"
@@ -288,6 +298,126 @@ return (int) $id;
                         </li>
                         @endif
                     </ul>
+
+                    @if($mostrarFormularioDistribuidor)
+                    <div class="modal fade distributor-modal" id="modalDistribuidor" tabindex="-1" role="dialog"
+                        aria-labelledby="modalDistribuidorTitle" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+                            <div class="modal-content">
+                                <button type="button" class="distributor-modal-close" data-dismiss="modal"
+                                    aria-label="Cerrar">
+                                    <i class="fal fa-times" aria-hidden="true"></i>
+                                </button>
+                                <div class="modal-body">
+                                    <h2 id="modalDistribuidorTitle">Quiero ser distribuidor</h2>
+                                    <p class="distributor-modal-product">
+                                        Solicitud para <strong>{{ $producto->nombre }}</strong>
+                                    </p>
+
+                                    <form method="POST" action="{{ route('distribuidor.store', $producto->slug) }}">
+                                        @csrf
+
+                                        <div class="distributor-form-field">
+                                            <label for="distribuidorEmpresa">Nombre de Empresa<span>*</span></label>
+                                            <input id="distribuidorEmpresa" type="text" name="nombre_empresa"
+                                                value="{{ old('nombre_empresa') }}" maxlength="200"
+                                                placeholder="Nombre" required>
+                                        </div>
+
+                                        <div class="distributor-form-field">
+                                            <label for="distribuidorCorreo">Correo electrónico<span>*</span></label>
+                                            <input id="distribuidorCorreo" type="email" name="correo_distribuidor"
+                                                value="{{ old('correo_distribuidor') }}" maxlength="120"
+                                                placeholder="Correo" required>
+                                        </div>
+
+                                        <div class="distributor-form-field">
+                                            <label for="distribuidorTelefono">Teléfono<span>*</span></label>
+                                            <input id="distribuidorTelefono" type="tel" name="telefono_distribuidor"
+                                                value="{{ old('telefono_distribuidor') }}" maxlength="9"
+                                                pattern="[0-9]{9}" inputmode="numeric" placeholder="Número" required>
+                                        </div>
+
+                                        <div class="distributor-form-field">
+                                            <label for="distribuidorDepartamento">Departamento<span>*</span></label>
+                                            <select id="distribuidorDepartamento" name="departamento_distribuidor" required>
+                                                <option value="">Seleccionar un departamento</option>
+                                                @foreach([
+                                                    'Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca',
+                                                    'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín', 'La Libertad',
+                                                    'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco',
+                                                    'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'
+                                                ] as $departamento)
+                                                <option value="{{ $departamento }}"
+                                                    {{ old('departamento_distribuidor') === $departamento ? 'selected' : '' }}>
+                                                    {{ $departamento }}
+                                                </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                        <div class="distributor-form-field">
+                                            <label for="distribuidorDistrito">Distrito<span>*</span></label>
+                                            <input id="distribuidorDistrito" type="text" name="distrito_distribuidor"
+                                                value="{{ old('distrito_distribuidor') }}" maxlength="100"
+                                                placeholder="Escribe tu distrito" required>
+                                        </div>
+
+                                        <div class="distributor-form-field">
+                                            <label for="distribuidorMensaje">Mensaje</label>
+                                            <textarea id="distribuidorMensaje" name="mensaje_distribuidor" rows="3"
+                                                maxlength="1000" placeholder="Escribe tu mensaje aquí...">{{ old('mensaje_distribuidor') }}</textarea>
+                                        </div>
+
+                                        <p class="distributor-required-note">(*) Campos obligatorios</p>
+
+                                        @include('partials.privacy-consent', [
+                                            'consentName' => 'acepta_privacidad_distribuidor',
+                                            'consentText' => 'He leído y acepto el tratamiento de mis datos. Consulta nuestra',
+                                        ])
+
+                                        <div class="honeypot" aria-hidden="true">
+                                            <input type="text" name="website" tabindex="-1" autocomplete="off">
+                                        </div>
+
+                                        @if(config('services.turnstile.site_key'))
+                                        <div class="cf-turnstile distributor-turnstile"
+                                            data-sitekey="{{ config('services.turnstile.site_key') }}"
+                                            data-theme="auto" data-size="normal"></div>
+                                        @endif
+
+                                        @error('cf-turnstile-response')
+                                        <p class="distributor-form-error">{{ $message }}</p>
+                                        @enderror
+
+                                        <button type="submit" class="distributor-submit">Enviar</button>
+                                    </form>
+
+                                    <p class="distributor-privacy-note">
+                                        Mont Group quiere tratar la información que nos facilita con el fin de
+                                        fidelizarlo como cliente y comunicarle ofertas comerciales sobre nuestros
+                                        productos y servicios. Los datos proporcionados se conservarán mientras no
+                                        solicite el cese de la actividad. Los datos no se cederán a terceros salvo en
+                                        los casos en que exista una obligación legal.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if($errors->has('nombre_empresa') || $errors->has('correo_distribuidor')
+                        || $errors->has('telefono_distribuidor') || $errors->has('departamento_distribuidor')
+                        || $errors->has('distrito_distribuidor') || $errors->has('mensaje_distribuidor')
+                        || $errors->has('acepta_privacidad_distribuidor') || $errors->has('cf-turnstile-response'))
+                    @push('scripts')
+                    <script>
+                        $(function () {
+                            $('#modalDistribuidor').modal('show');
+                        });
+                    </script>
+                    @endpush
+                    @endif
+                    @endif
 
                     @php
                     $ventajas = $empresa->empresa_ventajas ?: [

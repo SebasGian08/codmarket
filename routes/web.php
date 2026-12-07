@@ -96,6 +96,9 @@ Route::get('/mantenimiento', function () {
 Route::get('/portafolio', [PortafolioController::class, 'index'])->name('portafolio.index');
 Route::get('/productos-shop', [ProductoController::class, 'index'])->name('productos.index');
 Route::get('/producto/{slug}', [ProductoController::class, 'show']) ->name('producto.show');
+Route::post('/producto/{slug}/solicitar-distribuidor', [ContactController::class, 'storeDistribuidor'])
+    ->middleware('throttle:5,1')
+    ->name('distribuidor.store');
 Route::get('/producto/{slug}/variante/{variante}', [ProductoController::class, 'variante'])->name('producto.variante');
 Route::get('/buscar-productos', [ProductoController::class, 'buscar'])->name('productos.buscar');
 Route::get('/productos/categoria/{slug}', [ProductoController::class, 'categoria'])->name('productos.categoria');
