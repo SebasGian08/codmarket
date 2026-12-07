@@ -394,7 +394,8 @@ return (int) $id;
                                     </form>
 
                                     <p class="distributor-privacy-note">
-                                        Mont Group quiere tratar la información que nos facilita con el fin de
+                                        {{ trim($empresa->nombre_comercial ?? '') ?: trim($empresa->nombre ?? '') ?: config('app.name') }}
+                                        quiere tratar la información que nos facilita con el fin de
                                         fidelizarlo como cliente y comunicarle ofertas comerciales sobre nuestros
                                         productos y servicios. Los datos proporcionados se conservarán mientras no
                                         solicite el cese de la actividad. Los datos no se cederán a terceros salvo en

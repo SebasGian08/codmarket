@@ -471,6 +471,17 @@ html, body {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.distributor-form-field .nice-select {
+    display: block;
+    float: none;
+    clear: both;
+    width: 100%;
+}
+
+.distributor-form-field .nice-select .list {
+    width: 100%;
+}
+
 .distributor-form-field textarea {
     min-height: 84px;
     resize: vertical;
@@ -507,15 +518,15 @@ html, body {
     padding: 10px 19px;
     border: 0;
     border-radius: 999px;
-    background: #f36b0b;
+    background: var(--color-primario, #21c36c);
     color: #fff;
     font-size: 14px;
     font-weight: 700;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: filter 0.2s ease, transform 0.2s ease;
 }
 
 .distributor-submit:hover {
-    background: #d95d08;
+    filter: brightness(0.9);
     transform: translateY(-1px);
 }
 
