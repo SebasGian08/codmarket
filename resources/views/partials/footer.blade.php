@@ -381,11 +381,26 @@ $serviciosFooter = collect($services ?? []);
 
 @php
 $whatsapp = preg_replace('/[^0-9]/', '', $empresa->whatsapp ?? '');
-$mensaje = urlencode('Hola, vengo de la web! Quisiera pedir más información.');
+$mensaje = rawurlencode('Hola, vengo de la web! Quisiera pedir más información.');
 @endphp
 
 <a href="https://wa.me/{{ $whatsapp }}?text={{ $mensaje }}" class="whatsapp-float" target="_blank"
-    rel="noopener noreferrer" aria-label="Contactar por WhatsApp, 2 notificaciones nuevas">
+    rel="noopener noreferrer" aria-label="Contactar por WhatsApp, 2 notificaciones nuevas"
+    data-whatsapp-phone="{{ $whatsapp }}" data-whatsapp-text="{{ $mensaje }}">
     <i class="fab fa-whatsapp"></i>
     <span class="whatsapp-float-counter" aria-hidden="true">2</span>
 </a>
+
+<script>
+(function () {
+    // En computadora abre WhatsApp Web directo al chat (sin la página intermedia de wa.me).
+    // En celular se mantiene wa.me, que abre la app de WhatsApp directamente.
+    var btn = document.querySelector('.whatsapp-float[data-whatsapp-phone]');
+    if (!btn) return;
+    var esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if (!esMovil) {
+        btn.href = 'https://web.whatsapp.com/send?phone=' + btn.dataset.whatsappPhone
+            + '&text=' + btn.dataset.whatsappText;
+    }
+})();
+</script>
