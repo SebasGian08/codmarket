@@ -31,8 +31,7 @@ $tipoPreguntas = $config['seccion_preguntas_tipo'] ?? 'opcion_1';
                 $numeroPregunta++;
                 @endphp
                 <div class="faq-item {{ $numeroPregunta === 1 ? 'active' : '' }}">
-                    <button class="faq-question faq-question--numbered" onclick="toggleItem(this)" type="button">
-                        <span class="faq-number">{{ 'P.' . str_pad($numeroPregunta, 2, '0', STR_PAD_LEFT) }}</span>
+                    <button class="faq-question" onclick="toggleItem(this)" type="button">
                         <span class="faq-question-text">{{ $item->pregunta }}</span>
                         <span class="faq-icon" aria-hidden="true"></span>
                     </button>

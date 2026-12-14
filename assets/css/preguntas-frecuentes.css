@@ -133,14 +133,8 @@
 
 /* VARIANTE EN DOS COLUMNAS */
 .faq-section--columns {
-    --faq-text-color: white;
-    --faq-muted-color: color-mix(in srgb, var(--faq-text-color) 65%, transparent);
-    --faq-border-color: color-mix(in srgb, var(--faq-text-color) 22%, transparent);
-    --faq-border-hover-color: color-mix(in srgb, var(--faq-text-color) 40%, transparent);
-    --faq-number-color: var(--color-primario, #21c36c);
-    --faq-icon-color: var(--color-secundario, #0ea5e9);
-   /*  background: #212529; */
-    color: var(--faq-text-color);
+    --faq-accent: var(--color-primario, #0ea5e9);
+    background: #f5f8fc;
 }
 
 .faq-section--columns::before {
@@ -148,75 +142,103 @@
 }
 
 .faq-section--columns .faq-container {
-    max-width: 1200px;
+    max-width: 760px;
 }
 
-/* .faq-section--columns .section_heading_title small {
-    color: var(--faq-text-color);
+/* encabezado alineado a la izquierda */
+.faq-section--columns .section_heading {
+    text-align: left !important;
+}
+
+.faq-section--columns .section_heading_title {
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}
+
+.faq-section--columns .section_heading_title span {
+    display: none;
+}
+
+.faq-section--columns .section_heading_title small {
+    font-weight: 700;
+    color: #0f1f3d;
 }
 
 .faq-section--columns .section_heading_description {
-    color: var(--faq-muted-color);
-} */
+    margin: 0;
+    font-size: 14px;
+    color: #6b7280;
+}
 
 .faq-list--columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
+    align-items: start;
 }
 
 .faq-column {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .faq-list--columns .faq-item {
     margin: 0;
-    border-color: var(--faq-border-color);
-    border-radius: 30px;
-    background: #0f0f0f;
+    border: 1px solid #e3e8f0;
+    border-radius: 12px;
+    background: #fff;
     box-shadow: none;
 }
 
 .faq-list--columns .faq-item:hover {
     transform: none;
-    border-color: var(--faq-border-hover-color);
+    border-color: color-mix(in srgb, var(--faq-accent) 45%, #e3e8f0);
 }
 
 .faq-list--columns .faq-item.active {
-    border-color: var(--faq-border-hover-color);
+    border-color: var(--faq-accent);
 }
 
 .faq-list--columns .faq-question {
-    display: grid;
-    grid-template-columns: 38px minmax(0, 1fr) 24px;
-    gap: 10px;
-    align-items: start;
-    padding: 18px 20px;
-    color: white;
-    font-size: 16px;
-    text-align: left;
-}
-
-.faq-number {
-    padding-top: 3px;
-    color: var(--faq-number-color);
-    font-family: monospace;
-    font-size: 11px;
+    gap: 14px;
+    padding: 14px 16px;
+    color: #0f1f3d;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: .08em;
-    white-space: nowrap;
+    line-height: 1.45;
+    text-align: left;
 }
 
 .faq-question-text {
     min-width: 0;
 }
 
+/* icono + / × pequeño en color de acento */
+.faq-list--columns .faq-icon {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+}
+
 .faq-list--columns .faq-icon::before,
 .faq-list--columns .faq-icon::after {
-    background: var(--faq-icon-color);
+    background: var(--faq-accent);
+}
+
+.faq-list--columns .faq-icon::before {
+    width: 12px;
+    height: 2px;
+    top: 5px;
+    left: 0;
+}
+
+.faq-list--columns .faq-icon::after {
+    width: 2px;
+    height: 12px;
+    top: 0;
+    left: 5px;
 }
 
 .faq-list--columns .faq-item.active .faq-answer {
@@ -224,10 +246,19 @@
 }
 
 .faq-list--columns .faq-answer p {
-    padding: 0 54px 18px;
-    color: var(--faq-muted-color);
-    font-size: 15px;
-    line-height: 1.7;
+    padding: 0 16px 16px;
+    color: #64748b;
+    font-size: 13.5px;
+    line-height: 1.75;
+}
+
+html[data-theme="dark"] .faq-section--columns {
+    background: var(--theme-page);
+}
+
+html[data-theme="dark"] .faq-section--columns .section_heading_title small,
+html[data-theme="dark"] .faq-list--columns .faq-question {
+    color: var(--theme-text);
 }
 
 .faq-list--columns .faq-item.active .faq-icon {
@@ -259,8 +290,14 @@
         grid-template-columns: 1fr;
     }
 
+    .faq-list--columns .faq-question {
+        font-size: 14px;
+        padding: 14px 16px;
+    }
+
     .faq-list--columns .faq-answer p {
-        padding: 0 54px 16px;
+        font-size: 13.5px;
+        padding: 0 16px 16px;
     }
 
 }
