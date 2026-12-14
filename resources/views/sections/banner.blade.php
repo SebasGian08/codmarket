@@ -216,12 +216,48 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let typingTimer = null;
+
+    function typeBadge(slide) {
+        clearTimeout(typingTimer);
+        sliderSection.querySelectorAll(".badge_text.is-typing").forEach(el => el.classList.remove("is-typing"));
+
+        const badge = slide.querySelector(".hero_banner_slider .con-contenido .badge_text");
+        if (!badge) return;
+
+        if (badge.dataset.fullText === undefined) {
+            badge.dataset.fullText = badge.textContent.trim();
+        }
+        const text = badge.dataset.fullText;
+
+        if (reduceMotion) {
+            badge.textContent = text;
+            return;
+        }
+
+        let pos = 0;
+        badge.textContent = "";
+        badge.classList.add("is-typing");
+
+        (function step() {
+            pos++;
+            badge.textContent = text.slice(0, pos);
+            if (pos < text.length) {
+                typingTimer = setTimeout(step, 35);
+            } else {
+                typingTimer = setTimeout(() => badge.classList.remove("is-typing"), 1200);
+            }
+        })();
+    }
+
     function showSlide(i) {
         slides.forEach(slide => {
             slide.classList.remove("active");
         });
 
         slides[i].classList.add("active");
+        typeBadge(slides[i]);
 
         if (contactPanel) {
             const showContact = slides[i].classList.contains("con-contenido");
