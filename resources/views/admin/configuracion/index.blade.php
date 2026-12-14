@@ -163,6 +163,9 @@
                                             <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
                                                 Tarjetas expandibles al pasar el mouse
                                             </option>
+                                            <option value="opcion_3" {{ $config->valor === 'opcion_3' ? 'selected' : '' }}>
+                                                Tarjetas en carrusel
+                                            </option>
                                             @elseif($config->clave === 'seccion_nosotros_tipo')
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
                                                 Diseño actual

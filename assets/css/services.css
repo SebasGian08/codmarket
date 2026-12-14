@@ -680,3 +680,210 @@ html[data-theme="dark"] .services_blob--3 {
         transition-duration: .01ms;
     }
 }
+/* =========================================================
+   OPCIÓN 3 - TARJETAS EN CARRUSEL
+========================================================= */
+.service-carousel-wrap {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+.service-carousel .slick-track {
+    display: flex;
+}
+
+.service-carousel .slick-slide {
+    height: auto;
+}
+
+.service-carousel .slick-slide > div {
+    height: 100%;
+}
+
+.service-carousel-slide {
+    height: 100%;
+    padding: 8px 9px 14px;
+}
+
+.service-carousel-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e6ebf2;
+    border-radius: 18px;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.service-carousel-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--color-primario) 30%, #e6ebf2);
+    box-shadow: 0 14px 30px rgba(15, 31, 61, 0.08);
+}
+
+.service-carousel-cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #eef2f7;
+}
+
+.service-carousel-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.service-carousel-card:hover .service-carousel-cover img {
+    transform: scale(1.05);
+}
+
+.service-carousel-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 11px;
+    background: #fff;
+    border-radius: 999px;
+    color: var(--color-primario);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(15, 31, 61, 0.12);
+}
+
+.service-carousel-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px 8px 10px;
+}
+
+.service-carousel-body h3 {
+    margin: 0 0 10px;
+    color: #0f1f3d;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.service-carousel-body p {
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.service-carousel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    color: var(--color-primario);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-carousel-link i {
+    font-size: 11px;
+    transition: transform .25s ease;
+}
+
+.service-carousel-link:hover i {
+    transform: translateX(4px);
+}
+
+/* flechas */
+.service-carousel-arrow {
+    position: absolute;
+    top: 42%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #e6ebf2;
+    border-radius: 50%;
+    color: #0f1f3d;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(15, 31, 61, 0.08);
+    transform: translateY(-50%);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.service-carousel-arrow:hover {
+    background: var(--color-primario);
+    border-color: var(--color-primario);
+    color: #fff;
+}
+
+.service-carousel-arrow.prev { left: -46px; }
+.service-carousel-arrow.next { right: -46px; }
+
+.service-carousel-arrow.slick-disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+/* puntos */
+.service-carousel .slick-dots {
+    position: static;
+    margin-top: 14px;
+}
+
+.service-carousel .slick-dots li {
+    width: auto;
+    height: auto;
+    margin: 0 4px;
+}
+
+.service-carousel .slick-dots li button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: width .3s ease, background .3s ease;
+}
+
+.service-carousel .slick-dots li button::before {
+    display: none;
+}
+
+.service-carousel .slick-dots li.slick-active button {
+    width: 22px;
+    background: var(--color-primario);
+}
+
+/* modo oscuro */
+html[data-theme="dark"] .service-carousel-card,
+html[data-theme="dark"] .service-carousel-arrow {
+    background: var(--theme-surface, #1b1f27);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .service-carousel-body h3,
+html[data-theme="dark"] .service-carousel-arrow {
+    color: var(--theme-text, #fff);
+}
+
+html[data-theme="dark"] .service-carousel-body p {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+@media (max-width: 576px) {
+    .service-carousel-wrap {
+        padding: 0;
+    }
+}

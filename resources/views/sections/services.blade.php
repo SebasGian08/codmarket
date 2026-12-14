@@ -54,6 +54,33 @@ $tipoServicios = $config['seccion_servicios_tipo'] ?? 'opcion_1';
             </article>
             @endforeach
         </div>
+        @elseif($tipoServicios === 'opcion_3')
+        <div class="service-carousel-wrap">
+            <div class="service-carousel">
+                @foreach($services as $item)
+                <div class="service-carousel-slide">
+                    <article class="service-carousel-card">
+                        <a href="{{ route('services.show', $item->slug) }}" class="service-carousel-cover">
+                            <img src="{{ asset($item->portada ?: 'assets/images/tienda_virtual/default.png') }}"
+                                alt="{{ $item->nombre }}" loading="lazy"
+                                onerror="this.onerror=null;this.src='{{ asset('assets/images/tienda_virtual/default.png') }}'">
+                            @if($item->grupo)
+                            <span class="service-carousel-badge">{{ $item->grupo }}</span>
+                            @endif
+                        </a>
+
+                        <div class="service-carousel-body">
+                            <h3>{{ $item->nombre }}</h3>
+                            <p>{{ limpiarTextoPlano($item->descripcion_breve_portada ?: $item->descripcion, 110) }}</p>
+                            <a href="{{ route('services.show', $item->slug) }}" class="service-carousel-link">
+                                Conocer más <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                @endforeach
+            </div>
+        </div>
         @else
         <div class="row">
             @foreach($services as $item)
@@ -82,6 +109,36 @@ $tipoServicios = $config['seccion_servicios_tipo'] ?? 'opcion_1';
 
     </div>
 </div>
+
+@if($tipoServicios === 'opcion_3')
+@push('scripts')
+<script>
+$(function () {
+    const $carousel = $('.service-carousel');
+    if (!$carousel.length || typeof $.fn.slick !== 'function') return;
+
+    $carousel.slick({
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        infinite: $carousel.children().length > 4,
+        autoplay: true,
+        autoplaySpeed: 4500,
+        pauseOnHover: true,
+        speed: 500,
+        dots: true,
+        arrows: true,
+        prevArrow: '<button type="button" class="service-carousel-arrow prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>',
+        nextArrow: '<button type="button" class="service-carousel-arrow next" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>',
+        responsive: [
+            { breakpoint: 1200, settings: { slidesToShow: 3 } },
+            { breakpoint: 992, settings: { slidesToShow: 2 } },
+            { breakpoint: 576, settings: { slidesToShow: 1, arrows: false } }
+        ]
+    });
+});
+</script>
+@endpush
+@endif
 
 @if($tipoServicios === 'opcion_2')
 @push('scripts')
