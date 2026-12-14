@@ -381,6 +381,10 @@ $serviciosFooter = collect($services ?? []);
 
 @php
 $whatsapp = preg_replace('/[^0-9]/', '', $empresa->whatsapp ?? '');
+// WhatsApp necesita el código de país: celulares peruanos de 9 dígitos → 51XXXXXXXXX
+if (strlen($whatsapp) === 9 && $whatsapp[0] === '9') {
+    $whatsapp = '51' . $whatsapp;
+}
 $mensaje = rawurlencode('Hola, vengo de la web! Quisiera pedir más información.');
 @endphp
 
