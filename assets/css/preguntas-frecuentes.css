@@ -145,13 +145,13 @@
     max-width: 760px;
 }
 
-/* encabezado alineado a la izquierda */
+/* encabezado centrado */
 .faq-section--columns .section_heading {
-    text-align: left !important;
+    text-align: center !important;
 }
 
 .faq-section--columns .section_heading_title {
-    justify-content: flex-start;
+    justify-content: center;
     margin-bottom: 10px;
 }
 
