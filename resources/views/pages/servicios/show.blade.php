@@ -295,7 +295,7 @@ PLANES
 ========================================================= --}}
 @if($service->plans && $service->plans->count())
 
-<section class="plans-section">
+<section class="plans-section plans-section--pricing">
 
     <div class="plans-background"></div>
 
@@ -320,69 +320,123 @@ PLANES
 
         </div>
 
-        <div class="plans-grid">
+        @php
+            /*
+             * Convenciones en el texto de cada característica (service_plan_features.descripcion):
+             *   "#Hasta 50 productos"        → chip destacado debajo del precio
+             *   "-Hosting y dominio"         → característica NO incluida (tachada)
+             *   "**Hosting incluido**"       → texto completo en negrita
+             *   "Ventas: punto de venta"     → la parte antes de ":" va en negrita
+             * El periodo se toma de la descripción del plan: "Pago mensual." → AL MES,
+             * "Pago anual." → AL AÑO; si no dice nada → PAGO ÚNICO. Esa frase no se muestra.
+             */
+            $planWhatsapp = preg_replace('/[^0-9]/', '', $empresa->whatsapp ?? '');
+            if (strlen($planWhatsapp) === 9 && $planWhatsapp[0] === '9') {
+                $planWhatsapp = '51' . $planWhatsapp;
+            }
+        @endphp
+
+        <div class="pricing-grid">
 
             @foreach($service->plans as $plan)
+            @php
+                $planDescripcion = (string) $plan->descripcion;
+                $planPeriodo = 'Pago<br>único';
+                if (preg_match('/\b(mensual|al mes|por mes)\b/iu', $planDescripcion)) {
+                    $planPeriodo = 'Al<br>mes';
+                } elseif (preg_match('/\b(anual|al año|por año)\b/iu', $planDescripcion)) {
+                    $planPeriodo = 'Al<br>año';
+                }
+                $planDescripcion = trim(preg_replace('/\s*Pago\s+(único|unico|mensual|anual)\.?\s*/iu', ' ', $planDescripcion));
 
-            <div class="plan-card {{ $plan->destacado ? 'plan-featured' : '' }}">
+                $planChips = [];
+                $planIncluidas = [];
+                $planExcluidas = [];
+                foreach ($plan->features ?? [] as $feature) {
+                    $texto = trim($feature->descripcion);
+                    if ($texto === '') continue;
+
+                    if (str_starts_with($texto, '#')) {
+                        $planChips[] = ltrim(substr($texto, 1));
+                        continue;
+                    }
+
+                    $excluida = str_starts_with($texto, '-') || str_starts_with($texto, '~');
+                    if ($excluida) {
+                        $texto = ltrim(substr($texto, 1));
+                    }
+
+                    if (preg_match('/^\*\*(.+)\*\*$/u', $texto, $m)) {
+                        $html = '<strong>' . e($m[1]) . '</strong>';
+                    } elseif (!$excluida && preg_match('/^([^:]{2,30}):\s*(.+)$/u', $texto, $m)) {
+                        $html = '<strong>' . e($m[1]) . ':</strong> ' . e($m[2]);
+                    } else {
+                        $html = e(str_replace('**', '', $texto));
+                    }
+
+                    if ($excluida) {
+                        $planExcluidas[] = $html;
+                    } else {
+                        $planIncluidas[] = $html;
+                    }
+                }
+
+                $planPrecio = (float) $plan->precio;
+                $planPrecioTexto = number_format($planPrecio, fmod($planPrecio, 1) == 0 ? 0 : 2);
+
+                $planMensaje = rawurlencode('Hola, me interesa el plan ' . $plan->nombre . ' de ' . $service->nombre . '. ¿Me brindan más información?');
+                $planEnlace = $planWhatsapp ? 'https://wa.me/' . $planWhatsapp . '?text=' . $planMensaje : '#contacto';
+            @endphp
+
+            <article class="pricing-card {{ $plan->destacado ? 'is-featured' : '' }}">
 
                 @if($plan->destacado)
-
-                <div class="plan-badge">
-                    <i class="bi bi-star-fill"></i>
-                    Más recomendado
-                </div>
-
+                <span class="pricing-badge">Más elegido</span>
                 @endif
 
-                <div class="plan-header">
+                <h3 class="pricing-name">{{ $plan->nombre }}</h3>
 
-                    <span class="plan-label">
-                        {{ $plan->destacado ? 'Nuestra recomendación' : 'Plan' }}
-                    </span>
+                @if($planDescripcion)
+                <p class="pricing-desc">{{ $planDescripcion }}</p>
+                @endif
 
-                    <h3>
-                        {{ $plan->nombre }}
-                    </h3>
-
-                    @if($plan->descripcion)
-                    <p>
-                        {{ $plan->descripcion }}
-                    </p>
-                    @endif
-
+                <div class="pricing-price">
+                    <span class="pricing-currency">S/</span>
+                    <span class="pricing-amount">{{ $planPrecioTexto }}</span>
+                    <span class="pricing-period">{!! $planPeriodo !!}</span>
                 </div>
 
-                <div class="plan-price">
-
-                    <small>S/</small>
-                    {{ number_format($plan->precio, 2) }}
-
-                </div>
-
-                @if($plan->features && $plan->features->count())
-
-                <div class="plan-features">
-
-                    @foreach($plan->features as $feature)
-
-                    <div class="plan-feature">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>{{ $feature->descripcion }}</span>
-                    </div>
-
+                @if(count($planChips))
+                <div class="pricing-chips">
+                    @foreach($planChips as $chip)
+                    <span class="pricing-chip">{{ $chip }}</span>
                     @endforeach
-
                 </div>
-
                 @endif
 
-                <a href="#contacto" class="plan-button">
-                    Solicitar este plan
-                    <i class="bi bi-arrow-right"></i>
+                @if(count($planIncluidas) || count($planExcluidas))
+                <ul class="pricing-features">
+                    @foreach($planIncluidas as $html)
+                    <li class="pricing-feature">
+                        <span class="pricing-feature-icon"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+                        <span>{!! $html !!}</span>
+                    </li>
+                    @endforeach
+                    @foreach($planExcluidas as $html)
+                    <li class="pricing-feature is-excluded">
+                        <span class="pricing-feature-icon"><i class="bi bi-x-lg" aria-hidden="true"></i></span>
+                        <span><span class="visually-hidden">No incluye: </span>{!! $html !!}</span>
+                    </li>
+                    @endforeach
+                </ul>
+                @endif
+
+                <a href="{{ $planEnlace }}" class="pricing-button"
+                    @if($planWhatsapp) target="_blank" rel="noopener noreferrer" @endif>
+                    Elegir {{ $plan->nombre }}
                 </a>
 
-            </div>
+            </article>
 
             @endforeach
 
