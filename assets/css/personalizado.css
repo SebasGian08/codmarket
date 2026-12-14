@@ -4963,35 +4963,41 @@ html[data-theme="dark"] .blog_archive_empty p {
 }
 
 .cliente_card {
-    flex: 0 0 clamp(190px, 18vw, 246px);
-    background: #fafafa;
-    border: 1px solid #eee;
-    border-radius: 16px;
-    padding: 28px 24px;
-    height: 166px;
+    flex: 0 0 clamp(200px, 19vw, 250px);
+    background: #fff;
+    border: 1px solid #edf1f6;
+    border-radius: 24px;
+    padding: 16px 20px;
+    height: 128px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    transition: all 0.3s ease;
+    box-shadow: 0 8px 22px rgba(15, 31, 61, 0.05);
+    transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
 }
 
 .cliente_card:hover {
-    border-color: color-mix(in srgb, var(--color-secundario) 40%, transparent);
-    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-secundario) 12%, transparent);
+    border-color: color-mix(in srgb, var(--color-primario) 25%, #edf1f6);
+    box-shadow: 0 14px 30px rgba(15, 31, 61, 0.09);
     transform: translateY(-4px);
 }
 
+/* logos grandes en blanco y negro; a color al pasar el mouse */
 .cliente_logo {
+    width: 100%;
+    height: 100%;
     max-width: 100%;
-    max-height: 70px;
+    max-height: 100%;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    filter: grayscale(100%);
+    opacity: .7;
+    transition: filter .35s ease, opacity .35s ease, transform .35s ease;
 }
 
 .cliente_card:hover .cliente_logo {
-    transform: scale(1.06);
+    filter: grayscale(0);
+    opacity: 1;
+    transform: scale(1.04);
 }
 
 .clientes_carousel_wrap {
@@ -5077,13 +5083,10 @@ html[data-theme="dark"] .blog_archive_empty p {
 
 @media (max-width: 576px) {
     .cliente_card {
-        flex-basis: 180px;
-        height: 130px;
-        padding: 20px 16px;
-    }
-
-    .cliente_logo {
-        max-height: 55px;
+        flex-basis: 170px;
+        height: 104px;
+        padding: 12px 14px;
+        border-radius: 18px;
     }
 
     .clientes_carousel_wrap::before,

@@ -71,7 +71,7 @@ $tipoServicios = $config['seccion_servicios_tipo'] ?? 'opcion_1';
 
                         <div class="service-carousel-body">
                             <h3>{{ $item->nombre }}</h3>
-                            <p>{{ limpiarTextoPlano($item->descripcion_breve_portada ?: $item->descripcion, 110) }}</p>
+                            <p>{{ limpiarTextoPlano($item->descripcion ?: $item->descripcion_breve_portada, 110) }}</p>
                             <a href="{{ route('services.show', $item->slug) }}" class="service-carousel-link">
                                 Conocer más <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
