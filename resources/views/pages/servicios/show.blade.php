@@ -303,11 +303,6 @@ PLANES
 
         <div class="section-heading-center light">
 
-            <span class="section-eyebrow">
-                <i class="bi bi-stars"></i>
-                Planes exclusivos
-            </span>
-
             <h2>
                 Elige el plan ideal para
                 <span>tu negocio</span>

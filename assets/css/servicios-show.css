@@ -1337,23 +1337,62 @@
 ========================================================= */
 .plans-section--pricing {
     --pricing-accent: var(--service-primary);
-    --pricing-navy: #0f1f3d;
-    background: #f2f7fc;
+    /* toda la paleta sale del color primario */
+    --pricing-deep: color-mix(in srgb, var(--pricing-accent) 62%, #000);
+    --pricing-navy: color-mix(in srgb, var(--pricing-accent) 22%, #0b1220);
+    --pricing-text: color-mix(in srgb, var(--pricing-accent) 18%, #334155);
+    --pricing-muted: color-mix(in srgb, var(--pricing-accent) 14%, #64748b);
+    --pricing-bg: color-mix(in srgb, var(--pricing-accent) 6%, #fff);
+    --pricing-soft: color-mix(in srgb, var(--pricing-accent) 11%, #fff);
+    --pricing-line: color-mix(in srgb, var(--pricing-accent) 16%, #fff);
+    --pricing-shadow: color-mix(in srgb, var(--pricing-accent) 14%, transparent);
+    background: var(--pricing-bg);
 }
 
 .service-page--option-two .plans-section--pricing {
-    background: #f2f7fc;
+    background: var(--pricing-bg);
 }
 
 .plans-section--pricing .plans-background {
     background:
+        radial-gradient(circle at 12% 18%,
+            color-mix(in srgb, var(--pricing-accent) 14%, transparent),
+            transparent 30%),
+        radial-gradient(circle at 88% 85%,
+            color-mix(in srgb, var(--pricing-accent) 16%, transparent),
+            transparent 32%),
         radial-gradient(circle at 50% 100%,
             color-mix(in srgb, var(--pricing-accent) 12%, transparent),
             transparent 45%);
 }
 
+/* espaciado más compacto */
+.plans-section.plans-section--pricing {
+    padding: 70px 0 80px;
+}
+
+.plans-section--pricing .section-heading-center {
+    margin-bottom: 40px;
+}
+
 .plans-section--pricing .section-heading-center.light h2 {
+    margin-bottom: 12px;
     color: var(--pricing-navy);
+    font-size: clamp(30px, 3.2vw, 44px);
+}
+
+.plans-section--pricing .section-heading-center p {
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+    .plans-section.plans-section--pricing {
+        padding: 56px 0 64px;
+    }
+
+    .plans-section--pricing .section-heading-center {
+        margin-bottom: 32px;
+    }
 }
 
 .plans-section--pricing .section-heading-center.light h2 span {
@@ -1361,7 +1400,7 @@
 }
 
 .plans-section--pricing .section-heading-center.light p {
-    color: var(--service-muted);
+    color: var(--pricing-muted);
 }
 
 .pricing-grid {
@@ -1381,16 +1420,16 @@
     flex-direction: column;
     padding: 34px 28px 28px;
     background: #fff;
-    border: 1px solid #e4eaf2;
+    border: 1px solid var(--pricing-line);
     border-radius: 22px;
-    box-shadow: 0 14px 34px rgba(15, 31, 61, 0.05);
+    box-shadow: 0 14px 34px var(--pricing-shadow);
     transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
 
 .pricing-card:hover {
     transform: translateY(-6px);
-    border-color: color-mix(in srgb, var(--pricing-accent) 35%, #e4eaf2);
-    box-shadow: 0 22px 44px rgba(15, 31, 61, 0.09);
+    border-color: color-mix(in srgb, var(--pricing-accent) 40%, #fff);
+    box-shadow: 0 22px 44px color-mix(in srgb, var(--pricing-accent) 22%, transparent);
 }
 
 /* plan destacado: sube, borde de color y resplandor */
@@ -1414,7 +1453,7 @@
     left: 50%;
     padding: 6px 16px;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--pricing-accent), color-mix(in srgb, var(--pricing-accent) 70%, #062a5c));
+    background: linear-gradient(135deg, var(--pricing-accent), var(--pricing-deep));
     color: #fff;
     font-size: 11px;
     font-weight: 800;
@@ -1436,7 +1475,7 @@
 .pricing-desc {
     min-height: 44px;
     margin: 0 0 18px;
-    color: var(--service-muted);
+    color: var(--pricing-muted);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -1463,7 +1502,7 @@
 }
 
 .is-featured .pricing-amount {
-    background: linear-gradient(135deg, var(--pricing-accent), color-mix(in srgb, var(--pricing-accent) 65%, #062a5c));
+    background: linear-gradient(135deg, var(--pricing-accent), var(--pricing-deep));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1471,7 +1510,7 @@
 
 .pricing-period {
     margin-top: 12px;
-    color: #64748b;
+    color: var(--pricing-muted);
     font-size: 10.5px;
     font-weight: 700;
     line-height: 1.25;
@@ -1490,8 +1529,9 @@
     display: inline-block;
     padding: 6px 11px;
     border-radius: 8px;
-    background: color-mix(in srgb, var(--pricing-accent) 10%, #fff);
-    color: color-mix(in srgb, var(--pricing-accent) 75%, #062a5c);
+    background: var(--pricing-soft);
+    border: 1px solid var(--pricing-line);
+    color: var(--pricing-deep);
     font-size: 12.5px;
     font-weight: 700;
 }
@@ -1500,7 +1540,7 @@
     flex: 1;
     margin: 18px 0 26px;
     padding: 18px 0 0;
-    border-top: 1px dashed #dbe3ec;
+    border-top: 1px dashed color-mix(in srgb, var(--pricing-accent) 28%, #fff);
     list-style: none;
 }
 
@@ -1509,7 +1549,7 @@
     align-items: flex-start;
     gap: 10px;
     padding: 6px 0;
-    color: #334155;
+    color: var(--pricing-text);
     font-size: 14px;
     line-height: 1.45;
 }
@@ -1528,7 +1568,7 @@
     height: 18px;
     margin-top: 1px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--pricing-accent) 12%, #fff);
+    background: var(--pricing-soft);
     color: var(--pricing-accent);
     font-size: 10px;
 }
@@ -1552,7 +1592,7 @@
     align-items: center;
     justify-content: center;
     padding: 14px 20px;
-    border: 1px solid #dbe3ec;
+    border: 1px solid color-mix(in srgb, var(--pricing-accent) 25%, #fff);
     border-radius: 999px;
     background: #fff;
     color: var(--pricing-navy);
@@ -1564,12 +1604,13 @@
 
 .pricing-button:hover {
     border-color: var(--pricing-accent);
-    color: var(--pricing-accent);
+    background: var(--pricing-soft);
+    color: var(--pricing-deep);
 }
 
 .is-featured .pricing-button {
     border-color: transparent;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--pricing-accent) 80%, #062a5c), var(--pricing-accent));
+    background: linear-gradient(135deg, var(--pricing-deep), var(--pricing-accent));
     color: #fff;
     box-shadow: 0 14px 28px color-mix(in srgb, var(--pricing-accent) 35%, transparent);
 }
