@@ -190,6 +190,9 @@
                                             <option value="opcion_3" {{ $config->valor === 'opcion_3' ? 'selected' : '' }}>
                                                 Cuadrícula de ventajas
                                             </option>
+                                            <option value="opcion_4" {{ $config->valor === 'opcion_4' ? 'selected' : '' }}>
+                                                Tarjetas modernas con icono de color
+                                            </option>
                                             @elseif($config->clave === 'seccion_servicio_tipo')
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
                                                 Opción 1 — Diseño actual
