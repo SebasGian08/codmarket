@@ -702,22 +702,56 @@ document.querySelectorAll('.service-hero a[href="#servicio"]').forEach(function(
     });
 });
 
-var serviceDetailImage = document.querySelector('.service-page--option-two .service-detail-image');
+// Opción 2: animaciones de la sección descripción + beneficios
+var serviceShowcase = document.querySelector('.service-page--option-two .service-showcase');
 var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (serviceDetailImage && !prefersReducedMotion && 'IntersectionObserver' in window) {
-    serviceDetailImage.classList.add('service-detail-image--observed');
+if (serviceShowcase && !prefersReducedMotion) {
+    var settleShowcase = function() {
+        serviceShowcase.classList.add('is-visible');
+        // Cuando termina la entrada escalonada empiezan los movimientos continuos
+        window.setTimeout(function() {
+            serviceShowcase.classList.add('is-settled');
+        }, 1700);
+    };
 
-    var imageObserver = new IntersectionObserver(function(entries) {
-        if (!entries[0].isIntersecting) return;
+    if ('IntersectionObserver' in window) {
+        serviceShowcase.classList.add('service-showcase--animate');
 
-        serviceDetailImage.classList.add('service-detail-image--visible');
-        imageObserver.disconnect();
-    }, {
-        threshold: 0.15
-    });
+        var showcaseObserver = new IntersectionObserver(function(entries) {
+            if (!entries[0].isIntersecting) return;
 
-    imageObserver.observe(serviceDetailImage);
+            settleShowcase();
+            showcaseObserver.disconnect();
+        }, {
+            threshold: 0.15
+        });
+
+        showcaseObserver.observe(serviceShowcase);
+    } else {
+        serviceShowcase.classList.add('is-settled');
+    }
+
+    // Inclinación 3D de la imagen siguiendo el mouse (solo con mouse, no en táctiles)
+    var showcaseFrame = serviceShowcase.querySelector('.service-showcase-image .service-image-frame');
+
+    if (showcaseFrame && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var maxTilt = 8;
+
+        showcaseFrame.addEventListener('mousemove', function(event) {
+            var rect = showcaseFrame.getBoundingClientRect();
+            var x = (event.clientX - rect.left) / rect.width - 0.5;
+            var y = (event.clientY - rect.top) / rect.height - 0.5;
+
+            showcaseFrame.style.setProperty('--showcase-tilt-x', (-y * maxTilt).toFixed(2) + 'deg');
+            showcaseFrame.style.setProperty('--showcase-tilt-y', (x * maxTilt).toFixed(2) + 'deg');
+        });
+
+        showcaseFrame.addEventListener('mouseleave', function() {
+            showcaseFrame.style.removeProperty('--showcase-tilt-x');
+            showcaseFrame.style.removeProperty('--showcase-tilt-y');
+        });
+    }
 }
 </script>
 @endpush
