@@ -159,7 +159,25 @@
     transform-origin: left bottom;
     animation:
         serviceHighlightRise .9s cubic-bezier(.34, 1.45, .64, 1) .25s both,
-        serviceHighlightGradient 6s ease-in-out 1.2s infinite;
+        serviceHighlightGradient 6s ease-in-out 1.2s infinite,
+        serviceHighlightFloat 3.6s ease-in-out 1.15s infinite;
+}
+
+/* Movimiento continuo: baja un poco y sube inclinándose */
+@keyframes serviceHighlightFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    35% {
+        transform: translateY(7px) rotate(.5deg);
+    }
+
+    70% {
+        transform: translateY(-9px) rotate(-3.5deg);
+    }
 }
 
 /* Brillo que cruza la etiqueta */
