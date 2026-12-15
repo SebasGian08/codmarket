@@ -100,14 +100,10 @@ class ServiceController extends Controller
                             'destacado' => isset($p['destacado']) ? 1 : 0,
                         ]);
 
-                        if (!empty($p['features'])) {
-                            foreach ($p['features'] as $f) {
-                                if (!empty($f)) {
-                                    $plan->features()->create([
-                                        'descripcion' => $f
-                                    ]);
-                                }
-                            }
+                        foreach ($this->limpiarCaracteristicasPlan($p['features'] ?? []) as $f) {
+                            $plan->features()->create([
+                                'descripcion' => $f
+                            ]);
                         }
                     }
                 }
@@ -201,14 +197,10 @@ class ServiceController extends Controller
                             'destacado' => isset($p['destacado']) ? 1 : 0,
                         ]);
 
-                        if (!empty($p['features'])) {
-                            foreach ($p['features'] as $f) {
-                                if (!empty($f)) {
-                                    $plan->features()->create([
-                                        'descripcion' => $f
-                                    ]);
-                                }
-                            }
+                        foreach ($this->limpiarCaracteristicasPlan($p['features'] ?? []) as $f) {
+                            $plan->features()->create([
+                                'descripcion' => $f
+                            ]);
                         }
                     }
                 }
@@ -235,6 +227,33 @@ class ServiceController extends Controller
 
             return back()->with('error', $mensaje);
         }
+    }
+
+    /**
+     * Quita características vacías y repetidas de un plan (ignorando mayúsculas y espacios),
+     * conservando el orden en que se ingresaron.
+     */
+    private function limpiarCaracteristicasPlan($features): array
+    {
+        $limpias = [];
+        $vistas = [];
+
+        foreach ((array) $features as $feature) {
+            $texto = trim(preg_replace('/\s+/u', ' ', (string) $feature));
+            if ($texto === '') {
+                continue;
+            }
+
+            $clave = mb_strtolower($texto);
+            if (isset($vistas[$clave])) {
+                continue;
+            }
+
+            $vistas[$clave] = true;
+            $limpias[] = $texto;
+        }
+
+        return $limpias;
     }
 
     private function procesarImagen(
