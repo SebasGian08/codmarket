@@ -141,14 +141,96 @@
 }
 
 .service-hero-text h1 .service-hero-title-highlight {
+    position: relative;
     display: inline-block;
-    padding: 0 .08em .02em;
-    border-radius: 3px;
-    background: var(--service-secondary);
+    overflow: hidden;
+    padding: 0 .12em .04em;
+    border-radius: 6px;
+    background: linear-gradient(110deg,
+            var(--service-secondary) 0%,
+            var(--service-primary) 50%,
+            var(--service-secondary) 100%);
+    background-size: 220% 100%;
     color: #fff;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--service-secondary) 35%, transparent);
     transform: rotate(-1deg);
+    transform-origin: left bottom;
+    animation:
+        serviceHighlightRise .9s cubic-bezier(.34, 1.45, .64, 1) .25s both,
+        serviceHighlightGradient 6s ease-in-out 1.2s infinite;
+}
+
+/* Brillo que cruza la etiqueta */
+.service-hero-text h1 .service-hero-title-highlight::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 45%;
+    background: linear-gradient(100deg,
+            transparent 0%,
+            rgba(255, 255, 255, .45) 50%,
+            transparent 100%);
+    transform: skewX(-20deg);
+    animation: serviceHighlightShine 5s ease-in-out 1.3s infinite;
+    pointer-events: none;
+}
+
+@keyframes serviceHighlightRise {
+    0% {
+        opacity: 0;
+        transform: translateY(70%) rotate(4deg) scale(.9);
+        clip-path: inset(100% 0 0 0 round 6px);
+    }
+
+    60% {
+        opacity: 1;
+        clip-path: inset(0 0 0 0 round 6px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(-1deg) scale(1);
+        clip-path: inset(0 0 0 0 round 6px);
+    }
+}
+
+@keyframes serviceHighlightGradient {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes serviceHighlightShine {
+    0% {
+        left: -60%;
+    }
+
+    35%,
+    100% {
+        left: 130%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    .service-hero-text h1 .service-hero-title-highlight,
+    .service-hero-text h1 .service-hero-title-highlight::after {
+        animation: none;
+    }
+
+    .service-hero-text h1 .service-hero-title-highlight::after {
+        display: none;
+    }
 }
 
 .service-hero-text p {
