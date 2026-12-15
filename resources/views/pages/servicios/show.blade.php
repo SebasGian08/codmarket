@@ -124,7 +124,7 @@ SERVICIO
 
     @if($serviceViewOptionTwo)
     @php
-    $serviceShowcaseBenefits = ($service->benefits ?? collect())->take(4)->values();
+    $serviceShowcaseBenefits = ($service->benefits ?? collect())->values();
     $serviceShowcaseLeftCount = (int) ceil($serviceShowcaseBenefits->count() / 2);
     $serviceShowcaseLeft = $serviceShowcaseBenefits->slice(0, $serviceShowcaseLeftCount);
     $serviceShowcaseRight = $serviceShowcaseBenefits->slice($serviceShowcaseLeftCount);
@@ -155,10 +155,21 @@ SERVICIO
                     <div class="service-showcase-column service-showcase-column--left">
                         @foreach($serviceShowcaseLeft as $benefit)
                         <article class="service-showcase-card">
-                            <h3>{{ $benefit->titulo }}</h3>
-                            @if($benefit->descripcion)
-                            <p>{{ $benefit->descripcion }}</p>
+                            @if($benefit->imagen || $benefit->icono)
+                            <div class="service-showcase-icon">
+                                @if($benefit->imagen)
+                                <img src="{{ asset($benefit->imagen) }}" alt="" loading="lazy">
+                                @else
+                                <i class="{{ $benefit->icono }}" aria-hidden="true"></i>
+                                @endif
+                            </div>
                             @endif
+                            <div class="service-showcase-card-body">
+                                <h3>{{ $benefit->titulo }}</h3>
+                                @if($benefit->descripcion)
+                                <p>{{ $benefit->descripcion }}</p>
+                                @endif
+                            </div>
                         </article>
                         @endforeach
                     </div>
@@ -175,10 +186,21 @@ SERVICIO
                     <div class="service-showcase-column service-showcase-column--right">
                         @foreach($serviceShowcaseRight as $benefit)
                         <article class="service-showcase-card">
-                            <h3>{{ $benefit->titulo }}</h3>
-                            @if($benefit->descripcion)
-                            <p>{{ $benefit->descripcion }}</p>
+                            @if($benefit->imagen || $benefit->icono)
+                            <div class="service-showcase-icon">
+                                @if($benefit->imagen)
+                                <img src="{{ asset($benefit->imagen) }}" alt="" loading="lazy">
+                                @else
+                                <i class="{{ $benefit->icono }}" aria-hidden="true"></i>
+                                @endif
+                            </div>
                             @endif
+                            <div class="service-showcase-card-body">
+                                <h3>{{ $benefit->titulo }}</h3>
+                                @if($benefit->descripcion)
+                                <p>{{ $benefit->descripcion }}</p>
+                                @endif
+                            </div>
                         </article>
                         @endforeach
                     </div>
@@ -283,7 +305,7 @@ SERVICIO
     {{-- =========================================================
 BENEFICIOS
 ========================================================= --}}
-    @if($service->benefits && $service->benefits->count())
+    @if(!$serviceViewOptionTwo && $service->benefits && $service->benefits->count())
 
     <section class="benefits-section">
 
@@ -414,7 +436,9 @@ PLANES
 
                 @foreach($service->plans as $plan)
                 @php
-                $planDescripcion = (string) $plan->descripcion;
+                $planDescripcion = html_entity_decode((string) $plan->descripcion, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $planDescripcion = html_entity_decode(strip_tags($planDescripcion), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                $planDescripcion = trim(preg_replace('/\s+/u', ' ', $planDescripcion));
                 $planPeriodo = 'Pago<br>único';
                 if (preg_match('/\b(mensual|al mes|por mes)\b/iu', $planDescripcion)) {
                 $planPeriodo = 'Al<br>mes';

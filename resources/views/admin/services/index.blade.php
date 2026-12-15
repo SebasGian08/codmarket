@@ -335,7 +335,7 @@ $(document).ready(function() {
     window.addFeatureEdit = function(id_service, planIdx) {
         let html = `
         <div class="input-group mb-1 animated fadeIn">
-            <input type="text" name="features_nuevas[${planIdx}][]" class="form-control form-control-sm editor" placeholder="Nueva característica">
+            <input type="text" name="planes[${planIdx}][features][]" class="form-control form-control-sm editor" placeholder="Nueva característica">
             <button class="btn btn-outline-danger btn-sm" type="button" onclick="this.closest('.input-group').remove()">×</button>
         </div>`;
 
@@ -357,13 +357,27 @@ $(document).ready(function() {
 
             if ($modal.length > 0) {
                 $modal.find('input[name^="beneficios"], textarea[name^="beneficios"], input[name^="planes"], textarea[name^="planes"], input[name^="features_nuevas"]').each(function() {
-                    if (!$.contains($form[0], this)) {
-                        $('<input>').attr({
-                            type: 'hidden',
-                            name: $(this).attr('name'),
-                            value: $(this).val()
-                        }).appendTo($form);
+                    // El modal de edición está dentro de la tabla: el navegador saca el <form>
+                    // y deja los campos fuera, pero los campos originales siguen asociados al
+                    // formulario (this.form) y ya se envían solos. Solo se copian los que no
+                    // pertenecen a ningún formulario (los agregados con JS), para no duplicarlos.
+                    if (this.form === $form[0] || $.contains($form[0], this)) {
+                        return;
                     }
+
+                    if (this.type === 'file') {
+                        return;
+                    }
+
+                    if ((this.type === 'checkbox' || this.type === 'radio') && !this.checked) {
+                        return;
+                    }
+
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: $(this).attr('name'),
+                        value: $(this).val()
+                    }).appendTo($form);
                 });
             }
         }
