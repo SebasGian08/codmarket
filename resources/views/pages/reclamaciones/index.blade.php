@@ -3,19 +3,13 @@
 @section('title', 'Libro de Reclamaciones')
 
 @section('content')
+@include('partials.page-banner', ['prefijo' => 'reclamaciones', 'titulo' => 'Libro de Reclamaciones'])
+
 <section class="reclamaciones-page">
     <div class="container">
-        <nav class="reclamaciones-breadcrumb" aria-label="breadcrumb">
-            <a href="{{ route('home') }}" aria-label="Inicio"><i class="bi bi-house-door-fill"></i></a>
-            <span aria-hidden="true">›</span>
-            <span aria-current="page">Libro de Reclamaciones</span>
-        </nav>
-
-        <header class="reclamaciones-heading">
-            <span class="reclamaciones-eyebrow">Atención al consumidor</span>
-            <h1>Libro de Reclamaciones</h1>
+        <div class="reclamaciones-heading">
             <p>Registra tu reclamo o queja. Los campos marcados con <strong>*</strong> son obligatorios.</p>
-        </header>
+        </div>
 
         @if(session('success'))
         <div class="alert alert-success" role="status">{{ session('success') }}</div>
