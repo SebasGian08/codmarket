@@ -33,7 +33,6 @@ class Empresa extends Model
         'descripcion_empresarial',
         'mision_empresarial',
         'vision_empresarial',
-        'valores_empresariales',
         'proposito_empresarial',
         'imagen_empresarial',
         'portada_empresarial',

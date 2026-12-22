@@ -215,10 +215,18 @@
                     Valores
                 </h3>
 
+                @forelse($empresa->empresa_valores ?? [] as $valor)
                 <p>
-                    {!! $empresa->valores_empresariales ??
-                    'Integridad, responsabilidad, excelencia, compromiso, innovación y orientación al cliente.' !!}
+                    @if(!empty($valor['titulo']))
+                    <strong>{{ $valor['titulo'] }}{{ !empty($valor['descripcion']) ? ':' : '' }}</strong>
+                    @endif
+                    {{ $valor['descripcion'] ?? '' }}
                 </p>
+                @empty
+                <p>
+                    Integridad, responsabilidad, excelencia, compromiso, innovación y orientación al cliente.
+                </p>
+                @endforelse
 
             </article>
 

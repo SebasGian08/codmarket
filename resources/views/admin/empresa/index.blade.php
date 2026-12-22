@@ -388,9 +388,9 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label>Valores</label>
-                                    <textarea name="valores_empresariales" class="form-control editor"
-                                        rows="3">{{ $empresa->valores_empresariales ?? '' }}</textarea>
+                                    <label>Propósito</label>
+                                    <textarea name="proposito_empresarial" class="form-control editor"
+                                        rows="3">{{ $empresa->proposito_empresarial ?? '' }}</textarea>
                                 </div>
 
                             </div>
@@ -398,20 +398,12 @@
                         </div>
                         <hr>
 
-                        <div class="form-group">
-                            <label>Propósito</label>
-                            <textarea name="proposito_empresarial" class="form-control editor"
-                                rows="3">{{ $empresa->proposito_empresarial ?? '' }}</textarea>
-                        </div>
-
-                        <hr>
-
-                        <h5 class="mb-2">Valores de la Empresa (máximo 6)</h5>
+                        <h5 class="mb-2">Valores de la Empresa</h5>
                         <p class="text-muted">Los que dejes sin título ni descripción no se guardan.</p>
                         @include('admin.empresa.partials.valores', [
                             'campo' => 'valores',
                             'etiqueta' => 'Valor',
-                            'maximo' => 6,
+                            'maximo' => 20,
                             'valores' => $empresa->empresa_valores ?? [],
                         ])
 
