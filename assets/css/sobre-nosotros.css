@@ -1149,3 +1149,24 @@ html[data-theme="dark"] .stat-icon {
     background: color-mix(in srgb, var(--color-secundario, #1a9fd9) 18%, #0b1520);
 }
 
+
+
+/* ============ PÁGINA NOSOTROS - OPCIÓN 2 ============ */
+.nosotros-banner {
+    padding: 64px 0 72px;
+    background: #062544;
+}
+
+.nosotros-banner h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+@media (max-width: 576px) {
+    .nosotros-banner {
+        padding: 40px 0 48px;
+    }
+}

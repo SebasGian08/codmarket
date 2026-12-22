@@ -175,10 +175,10 @@
                                             </option>
                                             @elseif($config->clave === 'pagina_nosotros_tipo')
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
-                                                Opción 1 — Diseño actual
+                                                Opción 1
                                             </option>
                                             <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
-                                                Opción 2 — En blanco (en desarrollo)
+                                                Opción 2
                                             </option>
                                             @elseif($config->clave === 'seccion_preguntas_tipo')
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
