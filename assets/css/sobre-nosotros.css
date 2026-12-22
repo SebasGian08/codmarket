@@ -1534,3 +1534,8 @@ html[data-theme="dark"] .nosotros-estandares-lista img {
 html[data-theme="dark"] .nosotros-estandares-lista strong {
     color: var(--theme-text);
 }
+
+/* opción 3: contenido por definir */
+.nosotros-opcion3 {
+    min-height: 420px;
+}
