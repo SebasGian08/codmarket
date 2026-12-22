@@ -135,5 +135,5 @@ $estandares = collect($empresa->empresa_estandares ?? []);
 </section>
 @endif
 
-{{-- Beneficios de la empresa (misma sección que la portada) --}}
-@include('sections.beneficios')
+{{-- Ventajas de la empresa (misma sección que la portada) --}}
+@include('sections.steps')
