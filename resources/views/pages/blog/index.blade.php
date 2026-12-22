@@ -5,17 +5,7 @@
 @section('content')
 
 <main class="blog_archive_page">
-    <section class="blog_archive_hero">
-        <div class="container">
-            <div class="blog_archive_hero_content">
-                <span class="blog_archive_eyebrow">{{ $empresa->nombre ?? 'Novedades' }}</span>
-                <h1>¡Conoce nuestras novedades{{ $empresa->nombre ? ' ' . $empresa->nombre : '' }}!</h1>
-                <p>Encuentra artículos con contenido actualizado y novedades.</p>
-            </div>
-            <span class="blog_archive_hero_shape blog_archive_hero_shape_one" aria-hidden="true"></span>
-            <span class="blog_archive_hero_shape blog_archive_hero_shape_two" aria-hidden="true"></span>
-        </div>
-    </section>
+    @include('partials.page-banner', ['prefijo' => 'blog', 'titulo' => 'Novedades'])
 
     <section class="blog_archive_content">
         <div class="container">
