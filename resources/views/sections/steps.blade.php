@@ -1,4 +1,4 @@
-<section class="gadget_feature_section ecommerce_features sec_ptb_50 clearfix mt-2" style="background: #f8fafc;">
+<section class="gadget_feature_section ecommerce_features sec_ptb_50 clearfix mt-2{{ ($config['seccion_steps_tipo'] ?? 'opcion_1') === 'opcion_4' ? ' steps-seccion-opcion-4' : '' }}" style="background: #f8fafc;">
     <div class="container">
 
         @php
@@ -23,7 +23,6 @@
             @if(!empty($ventaja['titulo']) || !empty($ventaja['descripcion']))
             <div class="col-lg-3 col-md-6 mb-2">
                 <article class="steps-opcion-4-card">
-                    <span class="steps-opcion-4-number" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                     @if(!empty($ventaja['icono']))
                     <div class="steps-opcion-4-icon">
                         <i class="{{ $ventaja['icono'] }}" aria-hidden="true"></i>
