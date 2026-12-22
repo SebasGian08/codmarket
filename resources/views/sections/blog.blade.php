@@ -1,5 +1,5 @@
 <section
-    class="blog_section sec_ptb_50 clearfix {{ ($config['blog_tipo'] ?? 'opcion_1') === 'opcion_2' ? 'blog_editorial_section' : '' }}">
+    class="blog_section sec_ptb_50 clearfix {{ ['opcion_2' => 'blog_editorial_section', 'opcion_3' => 'blog_panel_section'][$config['blog_tipo'] ?? 'opcion_1'] ?? '' }}">
     <div class="container">
 
         @php
@@ -59,6 +59,39 @@
                         </span>
                     </a>
                 </article>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
+        @elseif($blogTipo === 'opcion_3')
+
+        @php
+        $mostrarTituloBlog = ($config['seccion_blog_mostrar_encabezado'] ?? 1) == 1;
+        @endphp
+
+        @if($blogs->isNotEmpty())
+        <div class="blog_panel{{ $mostrarTituloBlog ? '' : ' blog_panel--sin-titulo' }}">
+            @if($mostrarTituloBlog)
+            <div class="blog_panel_intro">
+                <h2>{{ $config['seccion_blog_titulo'] ?? 'Últimas novedades' }}</h2>
+                <p>{!! limpiarTextoEditor($config['seccion_blog_descripcion'] ?? 'Explora nuestras novedades') !!}</p>
+                <span class="blog_panel_flecha" aria-hidden="true"></span>
+            </div>
+            @endif
+
+            <div class="blog_panel_grid">
+                @foreach($blogs->take(4) as $blog)
+                <a class="blog_panel_card" href="{{ route('blog.show', $blog->slug) }}">
+                    <img src="{{ imagenOrDefault($blog->image) }}" alt="" loading="lazy">
+                    <span class="blog_panel_contenido">
+                        <span class="blog_panel_titulo">{{ $blog->title }}</span>
+                        <span class="blog_panel_boton">
+                            Ver más
+                            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </span>
+                    </span>
+                </a>
                 @endforeach
             </div>
         </div>
@@ -139,7 +172,7 @@
     </div>
 </section>
 
-@if($blogTipo !== 'opcion_2')
+@if(!in_array($blogTipo, ['opcion_2', 'opcion_3'], true))
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
