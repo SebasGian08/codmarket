@@ -39,7 +39,7 @@
                         href="#tab-{{ $categoria }}" role="tab" aria-controls="tab-{{ $categoria }}"
                         aria-selected="{{ $loop->first ? 'true' : 'false' }}">
                         <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                        <span>{{ $categoria === 'seccion_servicio' ? 'Sección servicio' : ucfirst($categoria) }}</span>
+                        <span>{{ ucfirst(str_replace('_', ' ', $categoria)) }}</span>
                     </a>
                 </li>
                 @endforeach
