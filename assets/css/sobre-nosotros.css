@@ -1534,3 +1534,146 @@ html[data-theme="dark"] .nosotros-estandares-lista img {
 html[data-theme="dark"] .nosotros-estandares-lista strong {
     color: var(--theme-text);
 }
+
+/* misión, visión, propósito y valores (opción 3) */
+.nosotros-mvv {
+    padding: 64px 0;
+}
+
+.nosotros-mvv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.nosotros-mvv-grid--unica {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.nosotros-mvv-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.nosotros-mvv-card {
+    padding: 40px 48px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 14px 50px color-mix(in srgb, var(--color-primario) 14%, transparent);
+}
+
+.nosotros-mvv-columna .nosotros-mvv-card {
+    flex: 1 1 auto;
+}
+
+.nosotros-mvv-card header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 18px;
+}
+
+.nosotros-mvv-card h2 {
+    position: relative;
+    margin: 0;
+    padding-bottom: 12px;
+    color: color-mix(in srgb, var(--color-primario) 40%, #000);
+    font-size: clamp(32px, 3.6vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.nosotros-mvv-card h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 46px;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--color-primario);
+}
+
+.nosotros-mvv-card header i {
+    color: color-mix(in srgb, var(--color-primario) 22%, #fff);
+    font-size: 72px;
+    line-height: 1;
+}
+
+.nosotros-mvv-texto,
+.nosotros-mvv-texto p,
+.nosotros-mvv-valor p {
+    color: var(--color-texto);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.nosotros-mvv-texto p:last-child {
+    margin-bottom: 0;
+}
+
+.nosotros-mvv-valor {
+    margin-top: 28px;
+}
+
+.nosotros-mvv-valor h3 {
+    margin: 0 0 12px;
+    color: color-mix(in srgb, var(--color-primario) 40%, #000);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.nosotros-mvv-valor p {
+    position: relative;
+    margin: 0;
+    padding-left: 28px;
+}
+
+.nosotros-mvv-valor p::before {
+    content: "";
+    position: absolute;
+    top: .55em;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-secundario);
+}
+
+@media (max-width: 991px) {
+    .nosotros-mvv-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .nosotros-mvv {
+        padding: 40px 0;
+    }
+
+    .nosotros-mvv-card {
+        padding: 28px 24px;
+    }
+
+    .nosotros-mvv-card header i {
+        font-size: 54px;
+    }
+}
+
+html[data-theme="dark"] .nosotros-mvv-card {
+    background: var(--theme-surface);
+    box-shadow: 0 0 0 1px var(--theme-border);
+}
+
+html[data-theme="dark"] .nosotros-mvv-card h2,
+html[data-theme="dark"] .nosotros-mvv-valor h3,
+html[data-theme="dark"] .nosotros-mvv-texto,
+html[data-theme="dark"] .nosotros-mvv-texto p,
+html[data-theme="dark"] .nosotros-mvv-valor p {
+    color: var(--theme-text);
+}
+
+html[data-theme="dark"] .nosotros-mvv-card header i {
+    color: color-mix(in srgb, var(--color-primario) 45%, transparent);
+}
