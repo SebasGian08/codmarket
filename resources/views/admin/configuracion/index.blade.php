@@ -173,6 +173,13 @@
                                             <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
                                                 Diseño con misión y visión
                                             </option>
+                                            @elseif($config->clave === 'pagina_nosotros_tipo')
+                                            <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
+                                                Opción 1 — Diseño actual
+                                            </option>
+                                            <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
+                                                Opción 2 — En blanco (en desarrollo)
+                                            </option>
                                             @elseif($config->clave === 'seccion_preguntas_tipo')
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
                                                 Acordeón actual
