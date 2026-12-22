@@ -1171,6 +1171,93 @@ html[data-theme="dark"] .stat-icon {
     }
 }
 
+/* propósito, descripción e indicadores */
+.nosotros-proposito {
+    padding: 56px 0 64px;
+}
+
+.nosotros-proposito h2 {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+.nosotros-proposito-frase {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e5e7eb;
+    color: var(--color-texto);
+    font-size: clamp(21px, 2.4vw, 28px);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.nosotros-proposito-detalle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 36px 88px;
+}
+
+.nosotros-proposito-descripcion,
+.nosotros-indicadores {
+    flex: 1 1 320px;
+    max-width: 440px;
+}
+
+.nosotros-proposito-descripcion,
+.nosotros-proposito-descripcion p {
+    color: var(--color-texto);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.nosotros-proposito-descripcion p:last-child {
+    margin-bottom: 0;
+}
+
+.nosotros-indicadores {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nosotros-indicadores li {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+}
+
+.nosotros-indicadores strong {
+    color: var(--color-primario);
+    font-family: "Jost", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.nosotros-indicadores span {
+    color: var(--color-texto);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+html[data-theme="dark"] .nosotros-proposito-frase {
+    border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .nosotros-proposito-frase,
+html[data-theme="dark"] .nosotros-proposito-descripcion,
+html[data-theme="dark"] .nosotros-proposito-descripcion p,
+html[data-theme="dark"] .nosotros-indicadores span {
+    color: var(--theme-text);
+}
+
 /* valores aspiracionales alrededor del logo */
 .nosotros-aspiraciones {
     padding: 48px 0 56px;

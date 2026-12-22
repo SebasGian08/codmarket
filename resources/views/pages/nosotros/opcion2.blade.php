@@ -21,6 +21,42 @@ $bannerFondo = ($config['nosotros_banner_fondo'] ?? 'solido') === 'degradado'
 </section>
 
 @php
+$proposito = preg_replace('/^[\s"“”]+|[\s"“”]+$/u', '', limpiarTextoPlano($empresa->proposito_empresarial ?? ''));
+$descripcionNosotros = ($empresa->descripcion_empresarial ?? '') ?: ($empresa->descripcion ?? '');
+$indicadoresNosotros = collect($indicadores ?? [])->filter(fn ($indicador) => !empty($indicador['valor']) || !empty($indicador['titulo']));
+@endphp
+
+@if($proposito !== '' || $descripcionNosotros || $indicadoresNosotros->isNotEmpty())
+<section class="nosotros-proposito">
+    <div class="container">
+        @if($proposito !== '')
+        <h2 class="section_heading_title">
+            <small>Nuestro Propósito</small>
+        </h2>
+        <p class="nosotros-proposito-frase">“{{ $proposito }}”</p>
+        @endif
+
+        <div class="nosotros-proposito-detalle">
+            @if($descripcionNosotros)
+            <div class="nosotros-proposito-descripcion">{!! $descripcionNosotros !!}</div>
+            @endif
+
+            @if($indicadoresNosotros->isNotEmpty())
+            <ul class="nosotros-indicadores">
+                @foreach($indicadoresNosotros as $indicador)
+                <li>
+                    <strong>{{ $indicador['valor'] ?? '' }}</strong>
+                    <span>{{ $indicador['titulo'] ?? '' }}</span>
+                </li>
+                @endforeach
+            </ul>
+            @endif
+        </div>
+    </div>
+</section>
+@endif
+
+@php
 $valoresAspiracionales = collect($empresa->empresa_valores_aspiracionales ?? [])->values();
 $totalDerecha = (int) ceil($valoresAspiracionales->count() / 2);
 
