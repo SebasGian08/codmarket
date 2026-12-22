@@ -180,6 +180,13 @@
                                             <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
                                                 Opción 2
                                             </option>
+                                            @elseif($config->clave === 'nosotros_banner_fondo')
+                                            <option value="solido" {{ $config->valor === 'solido' ? 'selected' : '' }}>
+                                                Color sólido
+                                            </option>
+                                            <option value="degradado" {{ $config->valor === 'degradado' ? 'selected' : '' }}>
+                                                Degradado
+                                            </option>
                                             @elseif($config->clave === 'seccion_preguntas_tipo')
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
                                                 Acordeón actual
