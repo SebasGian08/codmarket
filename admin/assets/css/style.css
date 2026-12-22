@@ -3263,6 +3263,14 @@ html[data-theme="dark"] .login-page {
     font-size: 12px;
 }
 
+.empresa-estandar-preview {
+    display: block;
+    max-width: 160px;
+    height: 70px;
+    margin-top: 12px;
+    object-fit: contain;
+}
+
 .empresa-valores-nuevo {
     display: flex;
     margin-bottom: 1rem;

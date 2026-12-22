@@ -107,3 +107,30 @@ document.querySelectorAll('.nosotros-orbita-boton').forEach(function (boton) {
 </script>
 @endpush
 @endif
+
+@php
+$estandares = collect($empresa->empresa_estandares ?? []);
+@endphp
+
+@if($estandares->isNotEmpty())
+<section class="nosotros-estandares" aria-labelledby="nosotrosEstandaresTitulo">
+    <div class="container">
+        <h2 class="section_heading_title" id="nosotrosEstandaresTitulo">
+            <small>Estándares de calidad</small>
+        </h2>
+
+        <ul class="nosotros-estandares-lista">
+            @foreach($estandares as $estandar)
+            <li>
+                @if(!empty($estandar['logo']))
+                <img src="{{ asset($estandar['logo']) }}" alt="{{ $estandar['titulo'] ?? '' }}"
+                    title="{{ $estandar['titulo'] ?? '' }}" loading="lazy">
+                @else
+                <strong>{{ $estandar['titulo'] }}</strong>
+                @endif
+            </li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+@endif

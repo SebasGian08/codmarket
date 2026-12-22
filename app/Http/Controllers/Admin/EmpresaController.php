@@ -53,6 +53,9 @@ class EmpresaController extends Controller
             'valores_aspiracionales.*.icono' => 'nullable|string|max:100',
             'valores_aspiracionales.*.titulo' => 'nullable|string|max:150',
             'valores_aspiracionales.*.descripcion' => 'nullable|string|max:1000',
+            'estandares' => 'nullable|array|max:20',
+            'estandares.*.titulo' => 'nullable|string|max:150',
+            'estandares.*.logo' => 'nullable|image|max:5120',
         ]);
 
         try {
@@ -96,6 +99,7 @@ class EmpresaController extends Controller
                 'empresa_valores' => json_encode($this->valoresFromRequest($request, 'valores', 20), JSON_UNESCAPED_UNICODE),
                 'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 20), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request), JSON_UNESCAPED_UNICODE),
+                'empresa_estandares' => json_encode($this->estandaresFromRequest($request), JSON_UNESCAPED_UNICODE),
 
                 // IMAGENES EMPRESARIALES
                 'imagen_empresarial' => $this->subirImagenEmpresa($request, 'imagen_empresarial', null),
@@ -149,6 +153,9 @@ class EmpresaController extends Controller
             'valores_aspiracionales.*.icono' => 'nullable|string|max:100',
             'valores_aspiracionales.*.titulo' => 'nullable|string|max:150',
             'valores_aspiracionales.*.descripcion' => 'nullable|string|max:1000',
+            'estandares' => 'nullable|array|max:20',
+            'estandares.*.titulo' => 'nullable|string|max:150',
+            'estandares.*.logo' => 'nullable|image|max:5120',
         ]);
 
         $transaccionConfirmada = false;
@@ -201,6 +208,7 @@ class EmpresaController extends Controller
                 'empresa_valores' => json_encode($this->valoresFromRequest($request, 'valores', 20), JSON_UNESCAPED_UNICODE),
                 'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 20), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request, $empresa, $imagenesParaEliminar), JSON_UNESCAPED_UNICODE),
+                'empresa_estandares' => json_encode($this->estandaresFromRequest($request, $empresa, $imagenesParaEliminar), JSON_UNESCAPED_UNICODE),
 
                 // IMAGENES
                 'imagen_empresarial' => $imagenEmp,
@@ -348,6 +356,43 @@ class EmpresaController extends Controller
             ->all();
     }
 
+    /**
+     * Los estándares guardados conservan su posición como índice del formulario;
+     * los que ya no llegan fueron quitados y su logo se elimina.
+     */
+    private function estandaresFromRequest(Request $request, ?Empresa $empresa = null, array &$imagenesParaEliminar = []): array
+    {
+        $anteriores = $empresa?->empresa_estandares ?? [];
+        $enviados = $request->all('estandares')['estandares'] ?? [];
+
+        foreach (array_diff_key($anteriores, $enviados) as $quitado) {
+            if (!empty($quitado['logo'])) {
+                $imagenesParaEliminar[] = $quitado['logo'];
+            }
+        }
+
+        $estandares = [];
+
+        foreach ($enviados as $index => $estandar) {
+            $titulo = trim($estandar['titulo'] ?? '');
+            $logo = $anteriores[$index]['logo'] ?? null;
+            $archivo = $request->file("estandares.{$index}.logo");
+
+            if ($archivo) {
+                if ($logo) {
+                    $imagenesParaEliminar[] = $logo;
+                }
+                $logo = uploadImageOptimized($archivo, 'empresa');
+            }
+
+            if ($titulo !== '' || $logo) {
+                $estandares[] = ['titulo' => $titulo, 'logo' => $logo];
+            }
+        }
+
+        return $estandares;
+    }
+
     private function eliminarImagenEmpresa(string $ruta, Empresa $empresa): void
     {
         $imagenesActuales = [
@@ -360,6 +405,10 @@ class EmpresaController extends Controller
 
         foreach ($empresa->empresa_beneficios ?? [] as $beneficio) {
             $imagenesActuales[] = $beneficio['imagen'] ?? null;
+        }
+
+        foreach ($empresa->empresa_estandares ?? [] as $estandar) {
+            $imagenesActuales[] = $estandar['logo'] ?? null;
         }
 
         if (in_array($ruta, $imagenesActuales, true)) {

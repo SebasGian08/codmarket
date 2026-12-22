@@ -1359,3 +1359,58 @@ html[data-theme="dark"] .nosotros-orbita-tarjeta {
     background: var(--theme-surface);
     color: var(--theme-text);
 }
+
+/* estándares de calidad */
+.nosotros-estandares {
+    padding: 56px 0 64px;
+}
+
+.nosotros-estandares h2 {
+    margin: 0 0 36px;
+    text-align: center;
+}
+
+.nosotros-estandares-lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 28px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nosotros-estandares-lista img {
+    display: block;
+    max-width: 180px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.nosotros-estandares-lista strong {
+    color: var(--color-texto);
+    font-size: 20px;
+}
+
+@media (max-width: 576px) {
+    .nosotros-estandares-lista {
+        gap: 24px 28px;
+    }
+
+    .nosotros-estandares-lista img {
+        max-width: 130px;
+        height: 64px;
+    }
+}
+
+/* los logos suelen ser oscuros: fondo claro para que se distingan */
+html[data-theme="dark"] .nosotros-estandares-lista img {
+    padding: 8px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+html[data-theme="dark"] .nosotros-estandares-lista strong {
+    color: var(--theme-text);
+}

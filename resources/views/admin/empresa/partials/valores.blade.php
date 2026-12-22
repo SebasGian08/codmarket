@@ -1,5 +1,7 @@
-{{-- Lista de valores. Recibe: $campo (nombre del input), $etiqueta, $maximo y $valores (guardados) --}}
+{{-- Lista editable. Recibe: $campo (nombre del input), $etiqueta, $maximo, $valores (guardados)
+     y opcionalmente $vistaItem (tarjeta de cada elemento) --}}
 @php
+    $vistaItem = $vistaItem ?? 'admin.empresa.partials.valor-item';
     $itemsValores = collect($valores)->take($maximo)->values();
     $itemsValores = $itemsValores->isEmpty() ? collect([[]]) : $itemsValores;
 @endphp
@@ -7,7 +9,7 @@
 <div class="empresa-valores" data-etiqueta="{{ $etiqueta }}" data-maximo="{{ $maximo }}">
     <div class="row empresa-valores-lista">
         @foreach($itemsValores as $index => $valor)
-        @include('admin.empresa.partials.valor-item', ['index' => $index, 'numero' => $index + 1, 'valor' => $valor])
+        @include($vistaItem, ['index' => $index, 'numero' => $index + 1, 'valor' => $valor])
         @endforeach
 
         <div class="col-lg-4 col-md-6 empresa-valores-nuevo">
@@ -19,6 +21,6 @@
     </div>
 
     <template class="empresa-valores-plantilla">
-        @include('admin.empresa.partials.valor-item', ['index' => '__INDEX__', 'numero' => '', 'valor' => []])
+        @include($vistaItem, ['index' => '__INDEX__', 'numero' => '', 'valor' => []])
     </template>
 </div>

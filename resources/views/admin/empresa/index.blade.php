@@ -420,6 +420,18 @@
 
                         <hr>
 
+                        <h5 class="mb-2">Estándares de Calidad</h5>
+                        <p class="text-muted">Certificaciones o sellos de la empresa. Los que dejes sin título ni logo no se guardan.</p>
+                        @include('admin.empresa.partials.valores', [
+                            'campo' => 'estandares',
+                            'etiqueta' => 'Estándar',
+                            'maximo' => 20,
+                            'valores' => $empresa->empresa_estandares ?? [],
+                            'vistaItem' => 'admin.empresa.partials.estandar-item',
+                        ])
+
+                        <hr>
+
                         <h5 class="mb-3">Imágenes Empresariales (Nosotros)</h5>
 
                         <div class="row">

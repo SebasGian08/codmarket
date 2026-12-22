@@ -53,6 +53,7 @@ class Empresa extends Model
         'empresa_beneficios',
         'empresa_valores',
         'empresa_valores_aspiracionales',
+        'empresa_estandares',
     ];
 
     /**
@@ -101,6 +102,14 @@ class Empresa extends Model
     }
 
     protected function empresaValoresAspiracionales(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->normalizarJson($value),
+            set: fn ($value) => is_string($value) ? $value : json_encode($value, JSON_UNESCAPED_UNICODE),
+        );
+    }
+
+    protected function empresaEstandares(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => $this->normalizarJson($value),
