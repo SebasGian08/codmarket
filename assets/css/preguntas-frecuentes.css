@@ -165,7 +165,7 @@
 }
 
 .faq-section--columns .section_heading_description {
-    margin: 0;
+    margin: 0 auto;
     font-size: 14px;
     color: #6b7280;
 }

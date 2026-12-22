@@ -3848,7 +3848,7 @@ html[data-theme="dark"] .whatsapp-float::after {
 .section_heading_title small {
     font-family: "Jost", sans-serif;
     font-size: clamp(40px, 4vw, 28px);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     /* text-transform: uppercase; */
     color: #222;
