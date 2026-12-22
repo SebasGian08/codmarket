@@ -173,14 +173,14 @@
                                             <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
                                                 Diseño con misión y visión
                                             </option>
-                                            @elseif($config->clave === 'pagina_nosotros_tipo')
+                                            @elseif(in_array($config->clave, ['pagina_nosotros_tipo', 'pagina_servicios_tipo']))
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
                                                 Opción 1
                                             </option>
                                             <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
                                                 Opción 2
                                             </option>
-                                            @elseif($config->clave === 'nosotros_banner_fondo')
+                                            @elseif(in_array($config->clave, ['nosotros_banner_fondo', 'servicios_banner_fondo']))
                                             <option value="solido" {{ $config->valor === 'solido' ? 'selected' : '' }}>
                                                 Color sólido
                                             </option>

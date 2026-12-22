@@ -1157,7 +1157,8 @@ html[data-theme="dark"] .stat-icon {
     background: #062544;
 }
 
-.nosotros-banner h1 {
+.nosotros-banner .nosotros-banner-titulo {
+    font-family: "Jost", sans-serif;
     margin: 0;
     color: #fff;
     font-size: clamp(40px, 5vw, 68px);

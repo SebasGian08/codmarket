@@ -19,6 +19,14 @@ $servicesH1 = $servicesH1 ?: 'Servicios profesionales';
 @section('content')
 <main>
     <h1 class="sr-only">{{ $servicesH1 }}</h1>
+    @if(($config['pagina_servicios_tipo'] ?? 'opcion_2') === 'opcion_2')
+    @include('partials.page-banner', [
+        'prefijo' => 'servicios',
+        'titulo' => 'Nuestros Servicios',
+        'ruta' => 'Servicios',
+        'etiqueta' => 'p',
+    ])
+    @endif
     @include('sections.services')
 </main>
 @endsection
