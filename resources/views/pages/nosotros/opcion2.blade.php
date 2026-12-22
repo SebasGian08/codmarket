@@ -134,3 +134,6 @@ $estandares = collect($empresa->empresa_estandares ?? []);
     </div>
 </section>
 @endif
+
+{{-- Beneficios de la empresa (misma sección que la portada) --}}
+@include('sections.beneficios')
