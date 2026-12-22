@@ -1250,7 +1250,7 @@ html[data-theme="dark"] .stat-icon {
 @media (min-width: 1200px) {
     .nosotros-orbita {
         position: relative;
-        height: 540px;
+        height: var(--alto, 540px);
     }
 
     .nosotros-orbita-centro {

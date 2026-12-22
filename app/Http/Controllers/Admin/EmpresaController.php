@@ -49,7 +49,7 @@ class EmpresaController extends Controller
             'valores.*.icono' => 'nullable|string|max:100',
             'valores.*.titulo' => 'nullable|string|max:150',
             'valores.*.descripcion' => 'nullable|string|max:1000',
-            'valores_aspiracionales' => 'nullable|array|max:8',
+            'valores_aspiracionales' => 'nullable|array|max:20',
             'valores_aspiracionales.*.icono' => 'nullable|string|max:100',
             'valores_aspiracionales.*.titulo' => 'nullable|string|max:150',
             'valores_aspiracionales.*.descripcion' => 'nullable|string|max:1000',
@@ -95,7 +95,7 @@ class EmpresaController extends Controller
                 'empresa_indicadores' => json_encode($indicadores, JSON_UNESCAPED_UNICODE),
                 'empresa_ventajas' => json_encode($this->ventajasFromRequest($request), JSON_UNESCAPED_UNICODE),
                 'empresa_valores' => json_encode($this->valoresFromRequest($request, 'valores', 6), JSON_UNESCAPED_UNICODE),
-                'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 8), JSON_UNESCAPED_UNICODE),
+                'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 20), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request), JSON_UNESCAPED_UNICODE),
 
                 // IMAGENES EMPRESARIALES
@@ -146,7 +146,7 @@ class EmpresaController extends Controller
             'valores.*.icono' => 'nullable|string|max:100',
             'valores.*.titulo' => 'nullable|string|max:150',
             'valores.*.descripcion' => 'nullable|string|max:1000',
-            'valores_aspiracionales' => 'nullable|array|max:8',
+            'valores_aspiracionales' => 'nullable|array|max:20',
             'valores_aspiracionales.*.icono' => 'nullable|string|max:100',
             'valores_aspiracionales.*.titulo' => 'nullable|string|max:150',
             'valores_aspiracionales.*.descripcion' => 'nullable|string|max:1000',
@@ -201,7 +201,7 @@ class EmpresaController extends Controller
                 'empresa_indicadores' => json_encode($indicadores, JSON_UNESCAPED_UNICODE),
                 'empresa_ventajas' => json_encode($this->ventajasFromRequest($request), JSON_UNESCAPED_UNICODE),
                 'empresa_valores' => json_encode($this->valoresFromRequest($request, 'valores', 6), JSON_UNESCAPED_UNICODE),
-                'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 8), JSON_UNESCAPED_UNICODE),
+                'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 20), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request, $empresa, $imagenesParaEliminar), JSON_UNESCAPED_UNICODE),
 
                 // IMAGENES

@@ -21,7 +21,7 @@ $bannerFondo = ($config['nosotros_banner_fondo'] ?? 'solido') === 'degradado'
 </section>
 
 @php
-$valoresAspiracionales = collect($empresa->empresa_valores_aspiracionales ?? [])->take(8)->values();
+$valoresAspiracionales = collect($empresa->empresa_valores_aspiracionales ?? [])->values();
 $totalDerecha = (int) ceil($valoresAspiracionales->count() / 2);
 
 // Reparte los valores en dos arcos alrededor del logo: primero el derecho, luego el izquierdo.
@@ -29,14 +29,25 @@ $valoresOrbita = $valoresAspiracionales->map(function ($valor, $index) use ($tot
     $esDerecha = $index < $totalDerecha;
     $enLado = $esDerecha ? $totalDerecha : $valoresAspiracionales->count() - $totalDerecha;
     $posicion = $esDerecha ? $index : $index - $totalDerecha;
-    $angulo = deg2rad(($posicion - ($enLado - 1) / 2) * 36);
+    $desdeCentro = $posicion - ($enLado - 1) / 2;
+
+    if ($enLado <= 4) {
+        $angulo = deg2rad($desdeCentro * 36);
+        $x = cos($angulo) * 245;
+        $y = sin($angulo) * 245;
+    } else {
+        // Con más valores el arco se alarga en vertical para que las tarjetas no tapen otros botones.
+        $y = $desdeCentro * 100;
+        $x = 245 * sqrt(1 - ($y / (($enLado - 1) * 50 + 60)) ** 2);
+    }
 
     return $valor + [
         'lado' => $esDerecha ? 'derecha' : 'izquierda',
-        'x' => round(cos($angulo) * 245 * ($esDerecha ? 1 : -1)),
-        'y' => round(sin($angulo) * 245),
+        'x' => round($x * ($esDerecha ? 1 : -1)),
+        'y' => round($y),
     ];
 });
+$altoOrbita = max(540, ($totalDerecha - 1) * 100 + 140);
 @endphp
 
 @if($valoresOrbita->isNotEmpty())
@@ -44,7 +55,7 @@ $valoresOrbita = $valoresAspiracionales->map(function ($valor, $index) use ($tot
     <div class="container">
         <h2 id="nosotrosAspiracionesTitulo">Valores aspiracionales</h2>
 
-        <div class="nosotros-orbita">
+        <div class="nosotros-orbita" style="--alto: {{ $altoOrbita }}px;">
             <div class="nosotros-orbita-centro">
                 @if(!empty($empresa->logo_header))
                 <img src="{{ asset($empresa->logo_header) }}" alt="{{ $empresa->nombre_comercial ?: $empresa->nombre }}">

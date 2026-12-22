@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="{{ asset('admin/assets/css/admin-custom.css') }}">
 
 <!-- Estilos de vistas admin (ventas, productos, etc.) -->
-<link rel="stylesheet" href="{{ asset('admin/assets/css/style.css') }}">
+<link rel="stylesheet" href="{{ asset('admin/assets/css/style.css') }}?v={{ filemtime(base_path('admin/assets/css/style.css')) }}">
 
 <!-- Favicon -->
 <link rel="icon" href="{{ asset('assets/images/favicon.png') }}">

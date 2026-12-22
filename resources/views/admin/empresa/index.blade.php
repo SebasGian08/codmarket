@@ -417,12 +417,12 @@
 
                         <hr>
 
-                        <h5 class="mb-2">Valores Aspiracionales (máximo 8)</h5>
+                        <h5 class="mb-2">Valores Aspiracionales</h5>
                         <p class="text-muted">Los que dejes sin título ni descripción no se guardan.</p>
                         @include('admin.empresa.partials.valores', [
                             'campo' => 'valores_aspiracionales',
                             'etiqueta' => 'Valor aspiracional',
-                            'maximo' => 8,
+                            'maximo' => 20,
                             'valores' => $empresa->empresa_valores_aspiracionales ?? [],
                         ])
 
@@ -598,6 +598,38 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
             }
         });
+    });
+
+    document.querySelectorAll('.empresa-valores').forEach(function(contenedor) {
+        var lista = contenedor.querySelector('.empresa-valores-lista');
+        var agregar = contenedor.querySelector('.empresa-valores-agregar');
+        var plantilla = contenedor.querySelector('.empresa-valores-plantilla');
+        var cuadroNuevo = contenedor.querySelector('.empresa-valores-nuevo');
+        var siguiente = lista.querySelectorAll('.empresa-valores-item').length;
+
+        function actualizar() {
+            var items = lista.querySelectorAll('.empresa-valores-item');
+            items.forEach(function(item, posicion) {
+                item.querySelector('.empresa-valores-numero').textContent =
+                    contenedor.dataset.etiqueta + ' ' + (posicion + 1);
+            });
+            cuadroNuevo.hidden = items.length >= Number(contenedor.dataset.maximo);
+        }
+
+        agregar.addEventListener('click', function() {
+            cuadroNuevo.insertAdjacentHTML('beforebegin', plantilla.innerHTML.replaceAll('__INDEX__', siguiente++));
+            actualizar();
+            cuadroNuevo.previousElementSibling.querySelector('input[name$="[titulo]"]').focus();
+        });
+
+        lista.addEventListener('click', function(event) {
+            var quitar = event.target.closest('.empresa-valores-quitar');
+            if (!quitar) return;
+            quitar.closest('.empresa-valores-item').remove();
+            actualizar();
+        });
+
+        actualizar();
     });
 
     document.querySelectorAll('.empresa-image-remove-checkbox').forEach(function(checkbox) {
