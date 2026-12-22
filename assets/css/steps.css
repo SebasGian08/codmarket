@@ -278,7 +278,7 @@
     height: 84px;
     border: 5px solid #fff;
     border-radius: 50%;
-    background: var(--color-secundario);
+    background: var(--color-primario, #0f172a);
     color: #fff;
     font-size: 32px;
     line-height: 1;
