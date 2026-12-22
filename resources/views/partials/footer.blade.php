@@ -25,6 +25,9 @@ $serviciosFooter = collect($services ?? []);
 
 @endphp
 
+@if($footerTheme === 'compacto')
+@include('partials.footer-compacto')
+@else
 <footer class="footer_section fashion_minimal_footer clearfix {{ $footerClass }}">
 
     {{-- BACK TO TOP --}}
@@ -378,6 +381,7 @@ $serviciosFooter = collect($services ?? []);
     </div>
 
 </footer>
+@endif
 
 @php
 $whatsapp = preg_replace('/[^0-9]/', '', $empresa->whatsapp ?? '');

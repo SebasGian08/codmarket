@@ -207,6 +207,16 @@
                                             <option value="opcion_4" {{ $config->valor === 'opcion_4' ? 'selected' : '' }}>
                                                 Tarjetas modernas con icono de color
                                             </option>
+                                            @elseif($config->clave === 'footer_theme')
+                                            <option value="dark" {{ $config->valor === 'dark' ? 'selected' : '' }}>
+                                                Opción 1 — Oscuro
+                                            </option>
+                                            <option value="light" {{ $config->valor === 'light' ? 'selected' : '' }}>
+                                                Opción 2 — Claro
+                                            </option>
+                                            <option value="compacto" {{ $config->valor === 'compacto' ? 'selected' : '' }}>
+                                                Opción 3 — Claro compacto
+                                            </option>
                                             @elseif($config->clave === 'seccion_servicio_tipo')
                                             <option value="opcion_1" {{ $config->valor === 'opcion_1' ? 'selected' : '' }}>
                                                 Opción 1 — Diseño actual
