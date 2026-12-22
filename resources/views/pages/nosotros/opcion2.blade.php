@@ -53,7 +53,9 @@ $altoOrbita = max(540, ($totalDerecha - 1) * 100 + 140);
 @if($valoresOrbita->isNotEmpty())
 <section class="nosotros-aspiraciones" aria-labelledby="nosotrosAspiracionesTitulo">
     <div class="container">
-        <h2 id="nosotrosAspiracionesTitulo">Valores aspiracionales</h2>
+        <h2 class="section_heading_title" id="nosotrosAspiracionesTitulo">
+            <small>Valores aspiracionales</small>
+        </h2>
 
         <div class="nosotros-orbita" style="--alto: {{ $altoOrbita }}px;">
             <div class="nosotros-orbita-centro">

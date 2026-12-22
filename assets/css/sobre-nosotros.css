@@ -1180,9 +1180,6 @@ html[data-theme="dark"] .stat-icon {
 
 .nosotros-aspiraciones h2 {
     margin: 0 0 28px;
-    color: var(--color-texto);
-    font-size: 26px;
-    font-weight: 700;
     text-align: center;
 }
 
