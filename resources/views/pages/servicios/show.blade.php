@@ -34,10 +34,13 @@ $serviceHeroLastWord = array_pop($serviceHeroTitleWords);
 
             <div class="service-hero-text">
 
-                <span class="service-eyebrow">
-                    <i class="bi bi-stars"></i>
-                    Soluciones profesionales
-                </span>
+                <nav class="service-breadcrumb" aria-label="breadcrumb">
+                    <a href="{{ route('home') }}">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{{ route('services.index') }}">Servicios</a>
+                    <span aria-hidden="true">/</span>
+                    <strong aria-current="page">{{ $service->nombre }}</strong>
+                </nav>
 
                 <h1>{{ implode(' ', $serviceHeroTitleWords) }}@if($serviceHeroLastWord) <span
                         class="service-hero-title-highlight">{{ $serviceHeroLastWord }}</span>@endif</h1>
@@ -78,10 +81,13 @@ $serviceHeroLastWord = array_pop($serviceHeroTitleWords);
 
             <div class="service-hero-text">
 
-                <span class="service-eyebrow">
-                    <i class="bi bi-stars"></i>
-                    Soluciones profesionales
-                </span>
+                <nav class="service-breadcrumb" aria-label="breadcrumb">
+                    <a href="{{ route('home') }}">Inicio</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="{{ route('services.index') }}">Servicios</a>
+                    <span aria-hidden="true">/</span>
+                    <strong aria-current="page">{{ $service->nombre }}</strong>
+                </nav>
 
                 <h1>
                     {{ implode(' ', $serviceHeroTitleWords) }}@if($serviceHeroLastWord) <span
