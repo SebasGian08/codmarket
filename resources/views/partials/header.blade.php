@@ -19,7 +19,7 @@
     @endphp
 
     <header class="header_section fashion_minimal_header sticky_header clearfix {{ $headerTipo === 'opcion_2' ? 'header-version-2' : '' }}"
-        style="background-color: {{ $config['tema_color_fondo'] }}; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
+        style="--header-fondo: {{ $config['header_color_fondo'] ?? $empresa->header_color_fondo ?? '#ffffff' }}; background-color: {{ $config['tema_color_fondo'] }}; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
         @if(($config['home_mostrar_brand_ticker'] ?? 1) == 1 && $headerTipo !== 'opcion_2')
         <div class="brand_ticker">
             <div class="brand_ticker_track">

@@ -2243,6 +2243,35 @@ html[data-theme="dark"] .fashion_minimal_header .topbar_main .contact_info > li:
     color: var(--theme-text);
 }
 
+/* Al bajar, el menú queda translúcido y difumina el contenido que pasa por detrás.
+   El efecto va en ::before para no alterar el buscador ni los submenús del header. */
+.fashion_minimal_header.sticky_header.stuck,
+.fashion_minimal_header.sticky_header.stuck .header_top,
+.fashion_minimal_header.sticky_header.stuck .header_content_wrap {
+    background-color: transparent !important;
+}
+
+.fashion_minimal_header.sticky_header.stuck::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--header-fondo, #fff) 94%, transparent);
+    pointer-events: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .fashion_minimal_header.sticky_header.stuck::before {
+        background: color-mix(in srgb, var(--header-fondo, #fff) 68%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        backdrop-filter: blur(14px) saturate(1.4);
+    }
+}
+
+html[data-theme="dark"] .fashion_minimal_header.sticky_header.stuck {
+    --header-fondo: var(--theme-surface) !important;
+}
+
 .header-version-2 .topbar_flex {
     justify-content: flex-end;
     gap: 24px;
