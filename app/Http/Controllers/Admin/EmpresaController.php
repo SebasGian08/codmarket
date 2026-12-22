@@ -44,6 +44,15 @@ class EmpresaController extends Controller
             'ventajas.*.icono' => 'nullable|string|max:100',
             'ventajas.*.titulo' => 'nullable|string|max:150',
             'ventajas.*.descripcion' => 'nullable|string|max:1000',
+            'proposito_empresarial' => 'nullable|string',
+            'valores' => 'nullable|array|max:6',
+            'valores.*.icono' => 'nullable|string|max:100',
+            'valores.*.titulo' => 'nullable|string|max:150',
+            'valores.*.descripcion' => 'nullable|string|max:1000',
+            'valores_aspiracionales' => 'nullable|array|max:8',
+            'valores_aspiracionales.*.icono' => 'nullable|string|max:100',
+            'valores_aspiracionales.*.titulo' => 'nullable|string|max:150',
+            'valores_aspiracionales.*.descripcion' => 'nullable|string|max:1000',
         ]);
 
         try {
@@ -78,12 +87,15 @@ class EmpresaController extends Controller
                 'mision_empresarial' => $request->mision_empresarial,
                 'vision_empresarial' => $request->vision_empresarial,
 'valores_empresariales' => $request->valores_empresariales,
+                'proposito_empresarial' => $request->proposito_empresarial,
                 'indicador_1_icono' => $indicadores[0]['icono'] ?? null,
                 'indicador_2_icono' => $indicadores[1]['icono'] ?? null,
                 'indicador_3_icono' => $indicadores[2]['icono'] ?? null,
                 'indicador_4_icono' => $indicadores[3]['icono'] ?? null,
                 'empresa_indicadores' => json_encode($indicadores, JSON_UNESCAPED_UNICODE),
                 'empresa_ventajas' => json_encode($this->ventajasFromRequest($request), JSON_UNESCAPED_UNICODE),
+                'empresa_valores' => json_encode($this->valoresFromRequest($request, 'valores', 6), JSON_UNESCAPED_UNICODE),
+                'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 8), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request), JSON_UNESCAPED_UNICODE),
 
                 // IMAGENES EMPRESARIALES
@@ -129,6 +141,15 @@ class EmpresaController extends Controller
             'ventajas.*.icono' => 'nullable|string|max:100',
             'ventajas.*.titulo' => 'nullable|string|max:150',
             'ventajas.*.descripcion' => 'nullable|string|max:1000',
+            'proposito_empresarial' => 'nullable|string',
+            'valores' => 'nullable|array|max:6',
+            'valores.*.icono' => 'nullable|string|max:100',
+            'valores.*.titulo' => 'nullable|string|max:150',
+            'valores.*.descripcion' => 'nullable|string|max:1000',
+            'valores_aspiracionales' => 'nullable|array|max:8',
+            'valores_aspiracionales.*.icono' => 'nullable|string|max:100',
+            'valores_aspiracionales.*.titulo' => 'nullable|string|max:150',
+            'valores_aspiracionales.*.descripcion' => 'nullable|string|max:1000',
         ]);
 
         $transaccionConfirmada = false;
@@ -172,12 +193,15 @@ class EmpresaController extends Controller
                 'mision_empresarial' => $request->mision_empresarial,
                 'vision_empresarial' => $request->vision_empresarial,
 'valores_empresariales' => $request->valores_empresariales,
+                'proposito_empresarial' => $request->proposito_empresarial,
                 'indicador_1_icono' => $indicadores[0]['icono'] ?? null,
                 'indicador_2_icono' => $indicadores[1]['icono'] ?? null,
                 'indicador_3_icono' => $indicadores[2]['icono'] ?? null,
                 'indicador_4_icono' => $indicadores[3]['icono'] ?? null,
                 'empresa_indicadores' => json_encode($indicadores, JSON_UNESCAPED_UNICODE),
                 'empresa_ventajas' => json_encode($this->ventajasFromRequest($request), JSON_UNESCAPED_UNICODE),
+                'empresa_valores' => json_encode($this->valoresFromRequest($request, 'valores', 6), JSON_UNESCAPED_UNICODE),
+                'empresa_valores_aspiracionales' => json_encode($this->valoresFromRequest($request, 'valores_aspiracionales', 8), JSON_UNESCAPED_UNICODE),
                 'empresa_beneficios' => json_encode($this->beneficiosFromRequest($request, $empresa, $imagenesParaEliminar), JSON_UNESCAPED_UNICODE),
 
                 // IMAGENES
@@ -258,6 +282,20 @@ class EmpresaController extends Controller
                     'descripcion' => $ventaja['descripcion'] ?? '',
                 ];
             })
+            ->values()
+            ->all();
+    }
+
+    private function valoresFromRequest(Request $request, string $campo, int $maximo): array
+    {
+        return collect($request->input($campo) ?? [])
+            ->take($maximo)
+            ->map(fn ($valor) => [
+                'icono' => trim($valor['icono'] ?? ''),
+                'titulo' => trim($valor['titulo'] ?? ''),
+                'descripcion' => trim($valor['descripcion'] ?? ''),
+            ])
+            ->filter(fn ($valor) => $valor['titulo'] !== '' || $valor['descripcion'] !== '')
             ->values()
             ->all();
     }

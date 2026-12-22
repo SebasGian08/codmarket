@@ -34,6 +34,7 @@ class Empresa extends Model
         'mision_empresarial',
         'vision_empresarial',
         'valores_empresariales',
+        'proposito_empresarial',
         'imagen_empresarial',
         'portada_empresarial',
         'indicador_1_valor',
@@ -51,6 +52,8 @@ class Empresa extends Model
         'empresa_ventajas',
         'empresa_indicadores',
         'empresa_beneficios',
+        'empresa_valores',
+        'empresa_valores_aspiracionales',
     ];
 
     /**
@@ -83,6 +86,22 @@ class Empresa extends Model
     }
 
     protected function empresaIndicadores(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->normalizarJson($value),
+            set: fn ($value) => is_string($value) ? $value : json_encode($value, JSON_UNESCAPED_UNICODE),
+        );
+    }
+
+    protected function empresaValores(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->normalizarJson($value),
+            set: fn ($value) => is_string($value) ? $value : json_encode($value, JSON_UNESCAPED_UNICODE),
+        );
+    }
+
+    protected function empresaValoresAspiracionales(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => $this->normalizarJson($value),

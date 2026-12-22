@@ -19,3 +19,78 @@ $bannerFondo = ($config['nosotros_banner_fondo'] ?? 'solido') === 'degradado'
         <h1>Nosotros</h1>
     </div>
 </section>
+
+@php
+$valoresAspiracionales = collect($empresa->empresa_valores_aspiracionales ?? [])->take(8)->values();
+$totalDerecha = (int) ceil($valoresAspiracionales->count() / 2);
+
+// Reparte los valores en dos arcos alrededor del logo: primero el derecho, luego el izquierdo.
+$valoresOrbita = $valoresAspiracionales->map(function ($valor, $index) use ($totalDerecha, $valoresAspiracionales) {
+    $esDerecha = $index < $totalDerecha;
+    $enLado = $esDerecha ? $totalDerecha : $valoresAspiracionales->count() - $totalDerecha;
+    $posicion = $esDerecha ? $index : $index - $totalDerecha;
+    $angulo = deg2rad(($posicion - ($enLado - 1) / 2) * 36);
+
+    return $valor + [
+        'lado' => $esDerecha ? 'derecha' : 'izquierda',
+        'x' => round(cos($angulo) * 245 * ($esDerecha ? 1 : -1)),
+        'y' => round(sin($angulo) * 245),
+    ];
+});
+@endphp
+
+@if($valoresOrbita->isNotEmpty())
+<section class="nosotros-aspiraciones" aria-labelledby="nosotrosAspiracionesTitulo">
+    <div class="container">
+        <h2 id="nosotrosAspiracionesTitulo">Valores aspiracionales</h2>
+
+        <div class="nosotros-orbita">
+            <div class="nosotros-orbita-centro">
+                @if(!empty($empresa->logo_header))
+                <img src="{{ asset($empresa->logo_header) }}" alt="{{ $empresa->nombre_comercial ?: $empresa->nombre }}">
+                @else
+                <strong>{{ $empresa->nombre_comercial ?: $empresa->nombre }}</strong>
+                @endif
+            </div>
+
+            <ul class="nosotros-orbita-lista">
+                @foreach($valoresOrbita as $valor)
+                <li class="nosotros-orbita-item nosotros-orbita-item--{{ $valor['lado'] }} {{ $loop->first ? 'is-open' : '' }}"
+                    style="--x: {{ $valor['x'] }}px; --y: {{ $valor['y'] }}px;">
+                    <button type="button" class="nosotros-orbita-boton"
+                        aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
+                        aria-controls="nosotrosAspiracion{{ $loop->iteration }}"
+                        aria-label="{{ ($valor['titulo'] ?? '') ?: 'Valor ' . $loop->iteration }}"></button>
+
+                    <div class="nosotros-orbita-tarjeta" id="nosotrosAspiracion{{ $loop->iteration }}">
+                        @if(!empty($valor['titulo']))
+                        <strong>{{ $valor['titulo'] }}</strong>
+                        @endif
+                        @if(!empty($valor['descripcion']))
+                        <p>{{ $valor['descripcion'] }}</p>
+                        @endif
+                    </div>
+                </li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+</section>
+
+@push('scripts')
+<script>
+document.querySelectorAll('.nosotros-orbita-boton').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+        const item = boton.closest('.nosotros-orbita-item');
+        const abrir = !item.classList.contains('is-open');
+
+        item.parentElement.querySelectorAll('.nosotros-orbita-item').forEach(function (otro) {
+            const abierto = otro === item && abrir;
+            otro.classList.toggle('is-open', abierto);
+            otro.querySelector('.nosotros-orbita-boton').setAttribute('aria-expanded', abierto ? 'true' : 'false');
+        });
+    });
+});
+</script>
+@endpush
+@endif

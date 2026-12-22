@@ -398,6 +398,36 @@
                         </div>
                         <hr>
 
+                        <div class="form-group">
+                            <label>Propósito</label>
+                            <textarea name="proposito_empresarial" class="form-control editor"
+                                rows="3">{{ $empresa->proposito_empresarial ?? '' }}</textarea>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="mb-2">Valores de la Empresa (máximo 6)</h5>
+                        <p class="text-muted">Los que dejes sin título ni descripción no se guardan.</p>
+                        @include('admin.empresa.partials.valores', [
+                            'campo' => 'valores',
+                            'etiqueta' => 'Valor',
+                            'maximo' => 6,
+                            'valores' => $empresa->empresa_valores ?? [],
+                        ])
+
+                        <hr>
+
+                        <h5 class="mb-2">Valores Aspiracionales (máximo 8)</h5>
+                        <p class="text-muted">Los que dejes sin título ni descripción no se guardan.</p>
+                        @include('admin.empresa.partials.valores', [
+                            'campo' => 'valores_aspiracionales',
+                            'etiqueta' => 'Valor aspiracional',
+                            'maximo' => 8,
+                            'valores' => $empresa->empresa_valores_aspiracionales ?? [],
+                        ])
+
+                        <hr>
+
                         <h5 class="mb-3">Imágenes Empresariales (Nosotros)</h5>
 
                         <div class="row">
