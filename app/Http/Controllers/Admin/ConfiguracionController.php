@@ -25,17 +25,31 @@ class ConfiguracionController extends Controller
 
     public function update(Request $request)
     {
-        foreach ($request->except('_token') as $clave => $valor) {
+        foreach ($request->except('_token', 'quitar_imagen') as $clave => $valor) {
 
             if ($request->hasFile($clave)) {
 
-                $valor = uploadImageOptimized($request->file($clave), 'config');
+                // Los fondos de encabezado ocupan todo el ancho de la página
+                $valor = str_ends_with($clave, '_banner_imagen')
+                    ? uploadImageOptimized($request->file($clave), 'config', 1920, 80, 300)
+                    : uploadImageOptimized($request->file($clave), 'config');
+            }
+
+            // Título y descripción del encabezado pueden quedar vacíos
+            if ($valor === null && preg_match('/_banner_(titulo|descripcion)$/', $clave)) {
+                $valor = '';
             }
 
             Configuracion::updateOrCreate(
                 ['clave' => $clave],
                 ['valor' => $valor]
             );
+        }
+
+        foreach ((array) $request->input('quitar_imagen', []) as $clave) {
+            if (!$request->hasFile($clave)) {
+                Configuracion::where('clave', $clave)->where('tipo', 'image')->update(['valor' => '']);
+            }
         }
 
         return back()->with('success', 'Configuración actualizada correctamente');

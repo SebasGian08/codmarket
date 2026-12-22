@@ -224,11 +224,18 @@
                                         {{-- IMAGE --}}
                                         @elseif($config->tipo == 'image')
 
-                                        <input type="file" name="{{ $config->clave }}" class="form-control rounded-3">
+                                        <input type="file" name="{{ $config->clave }}" class="form-control rounded-3"
+                                            accept="image/*">
 
                                         @if($config->valor)
                                         <img src="{{ asset($config->valor) }}" class="img-fluid rounded mt-2"
                                             style="max-height: 90px;">
+                                        <div class="form-check mt-2 p-0">
+                                            <label>
+                                                <input type="checkbox" name="quitar_imagen[]" value="{{ $config->clave }}">
+                                                Quitar imagen
+                                            </label>
+                                        </div>
                                         @endif
 
                                         {{-- NUMBER --}}

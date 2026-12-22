@@ -1166,6 +1166,38 @@ html[data-theme="dark"] .stat-icon {
     line-height: 1.1;
 }
 
+.nosotros-banner .nosotros-banner-descripcion {
+    max-width: 620px;
+    margin: 12px 0 0;
+    color: rgba(255, 255, 255, .9);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.nosotros-banner--imagen {
+    background:
+        linear-gradient(90deg,
+            var(--banner-color-1) 0%,
+            color-mix(in srgb, var(--banner-color-1) 82%, transparent) 40%,
+            color-mix(in srgb, var(--banner-color-2) 15%, transparent) 85%),
+        var(--banner-imagen) center / cover no-repeat;
+}
+
+.nosotros-banner--imagen .nosotros-banner-titulo {
+    max-width: 760px;
+}
+
+@media (max-width: 767px) {
+    /* el texto ocupa todo el ancho: capa pareja para que se lea */
+    .nosotros-banner--imagen {
+        background:
+            linear-gradient(90deg,
+                color-mix(in srgb, var(--banner-color-1) 88%, transparent),
+                color-mix(in srgb, var(--banner-color-2) 62%, transparent)),
+            var(--banner-imagen) center / cover no-repeat;
+    }
+}
+
 @media (max-width: 576px) {
     .nosotros-banner {
         padding: 40px 0 48px;
