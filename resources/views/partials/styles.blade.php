@@ -117,7 +117,7 @@
 <link rel="stylesheet" href="{{ asset('assets/css/principal.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/banner.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/personalizado.css') }}?v={{ filemtime(base_path('assets/css/personalizado.css')) }}">
-<link rel="stylesheet" href="{{ asset('assets/css/services.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/services.css') }}?v={{ filemtime(base_path('assets/css/services.css')) }}">
 <link rel="stylesheet" href="{{ asset('assets/css/preguntas-frecuentes.css') }}?v={{ filemtime(base_path('assets/css/preguntas-frecuentes.css')) }}">
 <link rel="stylesheet" href="{{ asset('assets/css/categorias.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/sobre-nosotros.css') }}">

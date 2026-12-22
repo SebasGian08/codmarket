@@ -715,11 +715,11 @@ html[data-theme="dark"] .services_blob--3 {
     background: #fff;
     border: 1px solid #e6ebf2;
     border-radius: 18px;
-    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    transition: border-radius .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
 
 .service-carousel-card:hover {
-    transform: translateY(-4px);
+    border-radius: 36px 6px 36px 6px;
     border-color: color-mix(in srgb, var(--color-primario) 30%, #e6ebf2);
     box-shadow: 0 14px 30px rgba(15, 31, 61, 0.08);
 }
@@ -731,6 +731,12 @@ html[data-theme="dark"] .services_blob--3 {
     overflow: hidden;
     border-radius: 12px;
     background: #eef2f7;
+    transition: border-radius .35s ease;
+}
+
+/* la portada acompaña las esquinas de la tarjeta */
+.service-carousel-card:hover .service-carousel-cover {
+    border-radius: 28px 4px 28px 4px;
 }
 
 .service-carousel-cover img {
