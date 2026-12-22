@@ -40,7 +40,9 @@
             </div>
             @else
             <div class="contact-wizard__heading">
+                @unless($enPaginaContacto ?? false)
                 <span class="contact-wizard__eyebrow">CONTÁCTANOS</span>
+                @endunless
                 <h1>Cuéntanos qué necesitas</h1>
                 <p>Completa estos pasos y nuestro equipo te ayudará.</p>
             </div>

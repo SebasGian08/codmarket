@@ -180,7 +180,7 @@
                                             <option value="opcion_2" {{ $config->valor === 'opcion_2' ? 'selected' : '' }}>
                                                 Opción 2
                                             </option>
-                                            @elseif(in_array($config->clave, ['nosotros_banner_fondo', 'servicios_banner_fondo', 'blog_banner_fondo']))
+                                            @elseif(in_array($config->clave, ['nosotros_banner_fondo', 'servicios_banner_fondo', 'blog_banner_fondo', 'contacto_banner_fondo']))
                                             <option value="solido" {{ $config->valor === 'solido' ? 'selected' : '' }}>
                                                 Color sólido
                                             </option>
