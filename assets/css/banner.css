@@ -1403,7 +1403,16 @@ html[data-theme="dark"] .hero_banner_slider .hero_card .image_box picture {
     .hero_banner_slider .con-contenido .hero_card,
     .hero_banner_slider.has-banner-contact .con-contenido .hero_card {
         align-items: flex-start;
+        height: auto;
+        aspect-ratio: 1080 / 1350;
         padding: 28px 20px 64px;
+    }
+
+    /* crece si el texto no entra (celulares muy angostos) */
+    .hero_banner_slider .con-contenido {
+        aspect-ratio: auto;
+        height: auto;
+        background-size: cover;
     }
 
     .hero_banner_slider .con-contenido .subtitle {
@@ -1433,5 +1442,45 @@ html[data-theme="dark"] .hero_banner_slider .hero_card .image_box picture {
 
     .hero_banner_slider .slider_indicators {
         bottom: 26px;
+    }
+
+    .hero_banner_slider .con-contenido .btn-principal,
+    .hero_banner_full .con-contenido .btn-principal {
+        padding: 8px 18px;
+        font-size: 13px;
+        box-shadow: 0 6px 14px color-mix(in srgb, var(--color-primario) 30%, transparent);
+    }
+}
+
+/* =========================================================
+   ALTO DEL BANNER EN PANTALLAS MEDIANAS  (variante slider)
+   El banner crece si el texto no entra, para no cortar el botón
+========================================================= */
+
+@media (min-width: 769px) {
+
+    .hero_banner_slider:not(.has-banner-contact) .con-contenido {
+        aspect-ratio: auto;
+        height: auto;
+    }
+
+    .hero_banner_slider:not(.has-banner-contact) .con-contenido .hero_card {
+        height: auto;
+        aspect-ratio: 2076 / 757;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1500px) {
+
+    .hero_banner_slider:not(.has-banner-contact) .con-contenido .hero_card {
+        padding: 36px 90px 48px;
+    }
+
+    .hero_banner_slider .con-contenido .title {
+        font-size: clamp(28px, 3.4vw, 50px);
+    }
+
+    .hero_banner_slider .con-contenido .subtitle {
+        margin-bottom: 14px;
     }
 }
