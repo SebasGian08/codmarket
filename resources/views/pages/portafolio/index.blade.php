@@ -8,7 +8,7 @@
     @include('partials.page-banner', ['prefijo' => 'portafolio', 'titulo' => 'Portafolio'])
 
     <section class="portafolio_lista_section sec_ptb_50 clearfix">
-        <div class="container maxw_1460">
+        <div class="container">
 
             @if($portafolios->isEmpty())
             <p class="text-center">Aún no hay proyectos publicados.</p>
