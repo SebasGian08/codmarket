@@ -121,16 +121,6 @@ $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
                     {!! strip_tags($blogContent, $allowedBlogTags) !!}
                 </div>
 
-                {{-- CATEGORÍA --}}
-                @if(!$isBlogDetailOptionTwo && $blog->category)
-                <div class="blog_category mb_35">
-                    <a class="category_link"
-                        href="{{ route('blog.index', ['category' => $blog->category->id_blogs_categories]) }}">
-                        {{ $blog->category->name }}
-                    </a>
-                </div>
-                @endif
-
             </div>
 
 
