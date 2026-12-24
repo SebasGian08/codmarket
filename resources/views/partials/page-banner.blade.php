@@ -1,7 +1,7 @@
 {{-- Título de página con ruta. Recibe: $prefijo (claves {prefijo}_banner_* de configuración), $titulo
      (por defecto), $ruta (texto de la ruta) y $etiqueta ('p' si la página ya tiene su propio h1).
-     Para un detalle (p. ej. un artículo): $rutaPadre (['texto' => , 'url' => ]) agrega el nivel anterior
-     y hace que se muestre siempre $titulo, sin el título ni la descripción de configuración --}}
+     Para un detalle (p. ej. un artículo): $rutaPadre (['texto' => , 'url' => ]) cierra la ruta con el nivel
+     anterior (el título ya va debajo) y hace que se muestre siempre $titulo, sin el título ni la descripción de configuración --}}
 @php
 $etiqueta = $etiqueta ?? 'h1';
 $rutaPadre = $rutaPadre ?? null;
@@ -29,10 +29,10 @@ $bannerEstilo = $bannerImagen
             <a href="{{ route('home') }}">Inicio</a>
             <span aria-hidden="true">/</span>
             @if($rutaPadre)
-            <a href="{{ $rutaPadre['url'] }}">{{ $rutaPadre['texto'] }}</a>
-            <span aria-hidden="true">/</span>
-            @endif
+            <strong><a href="{{ $rutaPadre['url'] }}">{{ $rutaPadre['texto'] }}</a></strong>
+            @else
             <strong aria-current="page">{{ $ruta ?? $titulo }}</strong>
+            @endif
         </nav>
 
         <{{ $etiqueta }} class="nosotros-banner-titulo">{{ $bannerTitulo }}</{{ $etiqueta }}>
