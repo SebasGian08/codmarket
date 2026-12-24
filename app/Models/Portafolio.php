@@ -11,6 +11,16 @@ class Portafolio extends Model
 
     protected $table = 'portafolios';
     
+    // Valores que admite la columna `tipo` y el nombre que se muestra
+    public const TIPOS = [
+        'web' => 'Página web',
+        'marketing' => 'Marketing',
+        'software' => 'Software',
+        'facturacion' => 'Facturación electrónica',
+        'app' => 'Aplicación',
+        'otros' => 'Otros',
+    ];
+
     protected $fillable = [
         'service_id',
         'titulo',

@@ -24,16 +24,20 @@
                     </select>
 
                     <label>Título</label>
-                    <input type="text" name="titulo" value="{{ $p->titulo }}" class="form-control mb-2">
+                    <input type="text" name="titulo" value="{{ $p->titulo }}" class="form-control mb-2" maxlength="200" required>
 
                     <label>Cliente</label>
                     <input type="text" name="cliente" value="{{ $p->cliente }}" class="form-control mb-2">
 
                     <label>Categoría</label>
-                    <input type="text" name="categoria" value="{{ $p->categoria }}" class="form-control mb-2">
+                    <input type="text" name="categoria" value="{{ $p->categoria }}" class="form-control mb-2" maxlength="200" required>
 
                     <label>Tipo</label>
-                    <input type="text" name="tipo" value="{{ $p->tipo }}" class="form-control mb-2">
+                    <select name="tipo" class="form-control mb-2" required>
+                        @foreach(\App\Models\Portafolio::TIPOS as $valor => $nombre)
+                        <option value="{{ $valor }}" {{ $p->tipo === $valor ? 'selected' : '' }}>{{ $nombre }}</option>
+                        @endforeach
+                    </select>
 
                     <label>Descripción</label>
                     <textarea name="descripcion" class="form-control mb-2 editor">{{ $p->descripcion }}</textarea>
@@ -45,7 +49,7 @@
                     <input type="file" name="imagen" class="form-control">
 
                     @if($p->imagen)
-                    <img src="{{ asset('storage/'.$p->imagen) }}" width="100" class="mt-2">
+                    <img src="{{ asset($p->imagen) }}" width="100" class="mt-2">
                     @endif
 
                 </div>

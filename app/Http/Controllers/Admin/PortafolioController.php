@@ -9,6 +9,7 @@ use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class PortafolioController extends Controller
 {
@@ -29,13 +30,47 @@ class PortafolioController extends Controller
         return uploadImageWithSeoName($file, $folder, $seoName);
     }
 
-    public function store(Request $request)
+    private function validar(Request $request)
     {
         $request->validate([
-            'titulo' => 'required|max:255',
-            'service_id' => 'required',
-            'imagen' => 'nullable|image'
+            'titulo' => 'required|string|max:200',
+            'service_id' => 'required|exists:services,id_service',
+            'cliente' => 'nullable|string|max:200',
+            'categoria' => 'required|string|max:200',
+            'tipo' => ['required', Rule::in(array_keys(Portafolio::TIPOS))],
+            'url_demo' => 'nullable|string|max:200',
+            'imagen' => 'nullable|image',
+        ], [
+            'required' => 'El campo :attribute es obligatorio.',
+            'max' => 'El campo :attribute admite como máximo :max caracteres.',
+            'tipo.in' => 'Elige un tipo de la lista.',
+            'service_id.exists' => 'Elige un servicio de la lista.',
+            'imagen.image' => 'El archivo de imagen no es válido.',
+        ], [
+            'titulo' => 'título',
+            'service_id' => 'servicio',
+            'categoria' => 'categoría',
+            'url_demo' => 'URL demo',
         ]);
+    }
+
+    // El slug es único en la tabla, también frente a los proyectos eliminados
+    private function slugDisponible($titulo, $idActual = null)
+    {
+        $base = Str::limit(Str::slug($titulo) ?: 'proyecto', 190, '');
+        $slug = $base;
+        $numero = 2;
+
+        while (DB::table('portafolios')->where('slug', $slug)->where('id', '!=', $idActual ?? 0)->exists()) {
+            $slug = $base . '-' . $numero++;
+        }
+
+        return $slug;
+    }
+
+    public function store(Request $request)
+    {
+        $this->validar($request);
 
         try {
             DB::beginTransaction();
@@ -49,7 +84,7 @@ class PortafolioController extends Controller
             Portafolio::create([
                 'service_id' => $request->service_id,
                 'titulo' => $request->titulo,
-                'slug' => Str::slug($request->titulo),
+                'slug' => $this->slugDisponible($request->titulo),
                 'cliente' => $request->cliente,
                 'categoria' => $request->categoria,
                 'tipo' => $request->tipo,
@@ -73,6 +108,8 @@ class PortafolioController extends Controller
     {
         $portafolio = Portafolio::findOrFail($id);
 
+        $this->validar($request);
+
         $imagen = $portafolio->imagen;
 
         if ($request->hasFile('imagen')) {
@@ -82,7 +119,7 @@ class PortafolioController extends Controller
         $portafolio->update([
             'service_id' => $request->service_id,
             'titulo' => $request->titulo,
-            'slug' => Str::slug($request->titulo),
+            'slug' => $this->slugDisponible($request->titulo, $portafolio->id),
             'cliente' => $request->cliente,
             'categoria' => $request->categoria,
             'tipo' => $request->tipo,

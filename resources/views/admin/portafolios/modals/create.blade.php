@@ -16,27 +16,31 @@
                     <label>Servicio</label>
                     <select name="service_id" class="form-control mb-2">
                         @foreach($services as $s)
-                        <option value="{{ $s->id_service }}">{{ $s->nombre }}</option>
+                        <option value="{{ $s->id_service }}" {{ old('service_id') == $s->id_service ? 'selected' : '' }}>{{ $s->nombre }}</option>
                         @endforeach
                     </select>
 
                     <label>Título</label>
-                    <input type="text" name="titulo" class="form-control mb-2">
+                    <input type="text" name="titulo" value="{{ old('titulo') }}" class="form-control mb-2" maxlength="200" required>
 
                     <label>Cliente</label>
-                    <input type="text" name="cliente" class="form-control mb-2">
+                    <input type="text" name="cliente" value="{{ old('cliente') }}" class="form-control mb-2" maxlength="200">
 
                     <label>Categoría</label>
-                    <input type="text" name="categoria" class="form-control mb-2">
+                    <input type="text" name="categoria" value="{{ old('categoria') }}" class="form-control mb-2" maxlength="200" required>
 
                     <label>Tipo</label>
-                    <input type="text" name="tipo" class="form-control mb-2">
+                    <select name="tipo" class="form-control mb-2" required>
+                        @foreach(\App\Models\Portafolio::TIPOS as $valor => $nombre)
+                        <option value="{{ $valor }}" {{ old('tipo') === $valor ? 'selected' : '' }}>{{ $nombre }}</option>
+                        @endforeach
+                    </select>
 
                     <label>Descripción</label>
-                    <textarea name="descripcion" class="form-control mb-2 editor"></textarea>
+                    <textarea name="descripcion" class="form-control mb-2 editor">{{ old('descripcion') }}</textarea>
 
                     <label>URL Demo</label>
-                    <input type="text" name="url_demo" class="form-control mb-2">
+                    <input type="text" name="url_demo" value="{{ old('url_demo') }}" class="form-control mb-2" maxlength="200">
 
                     <label>Imagen</label>
                     <input type="file" name="imagen" class="form-control">
