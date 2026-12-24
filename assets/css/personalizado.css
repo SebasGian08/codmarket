@@ -5432,21 +5432,35 @@ html[data-theme="dark"] .blog_archive_empty p {
     }
 }
 
+/* En celular: unos 3 logos por fila, de borde a borde de la pantalla */
 @media (max-width: 576px) {
+    .cliente_section {
+        overflow: hidden;
+    }
+
     .cliente_card {
-        flex-basis: 170px;
-        height: 104px;
-        padding: 12px 14px;
-        border-radius: 18px;
+        flex-basis: 122px;
+        height: 78px;
+        padding: 8px 10px;
+        border-radius: 14px;
+    }
+
+    .clientes_carousel_wrap {
+        gap: 10px;
+        margin: 0 -15px;
     }
 
     .clientes_carousel_wrap::before,
     .clientes_carousel_wrap::after {
-        width: 32px;
+        width: 20px;
     }
 
     .clientes_track {
-        gap: 12px;
+        gap: 10px;
+    }
+
+    .cliente_logo {
+        opacity: .85;
     }
 }
 

@@ -9,10 +9,7 @@ $disenoPromociones = $config['home_promociones_layout'] ?? 'opcion_1';
         @if($promociones->count() > 0)
         <div class="fm_offer_item">
             <a href="{{ $promociones[0]->enlace ?: '#' }}">
-                <img src="{{ !empty($promociones[0]->imagen)
-                        ? asset($promociones[0]->imagen)
-                        : asset('assets/images/tienda_virtual/default.png') }}"
-                    alt="{{ $promociones[0]->titulo ?? 'Promoción' }}">
+                @include('sections.partials.promocion-imagen', ['promocion' => $promociones[0]])
             </a>
             @if($promociones[0]->texto_boton)
             <div class="promociones-banner-boton-wrap promociones-banner-boton-{{ $promociones[0]->posicion_boton ?? 'centro' }}">
@@ -38,10 +35,7 @@ $disenoPromociones = $config['home_promociones_layout'] ?? 'opcion_1';
                 <div class="fm_offer_item has_border">
                     <a href="{{ $promociones[0]->enlace ?? '#' }}">
 
-                        <img src="{{ !empty($promociones[0]->imagen)
-                                ? asset($promociones[0]->imagen)
-                                : asset('assets/images/tienda_virtual/default.png') }}"
-                            alt="{{ $promociones[0]->titulo ?? 'Promoción' }}">
+                        @include('sections.partials.promocion-imagen', ['promocion' => $promociones[0]])
 
                     </a>
                 </div>
@@ -57,10 +51,7 @@ $disenoPromociones = $config['home_promociones_layout'] ?? 'opcion_1';
                 @if($promociones->count() > 1)
                 <div class="fm_offer_item mb-3">
                     <a href="{{ $promociones[1]->enlace ?? '#' }}">
-                        <img src="{{ !empty($promociones[1]->imagen)
-                                ? asset($promociones[1]->imagen)
-                                : asset('assets/images/tienda_virtual/default.png') }}"
-                            alt="{{ $promociones[1]->titulo ?? 'Promoción' }}">
+                        @include('sections.partials.promocion-imagen', ['promocion' => $promociones[1]])
                     </a>
                 </div>
                 @endif
@@ -69,10 +60,7 @@ $disenoPromociones = $config['home_promociones_layout'] ?? 'opcion_1';
                 @if($promociones->count() > 2)
                 <div class="fm_offer_item">
                     <a href="{{ $promociones[2]->enlace ?? '#' }}">
-                        <img src="{{ !empty($promociones[2]->imagen)
-                                ? asset($promociones[2]->imagen)
-                                : asset('assets/images/tienda_virtual/default.png') }}"
-                            alt="{{ $promociones[2]->titulo ?? 'Promoción' }}">
+                        @include('sections.partials.promocion-imagen', ['promocion' => $promociones[2]])
                     </a>
                 </div>
                 @endif
