@@ -64,6 +64,12 @@
 
                             @if($banner->imagen_mobile)
                             <img src="{{ url($banner->imagen_mobile) }}" width="120" class="mt-2 img-thumbnail">
+                            <div class="form-check mt-2 p-0">
+                                <label>
+                                    <input type="checkbox" name="quitar_imagen[]" value="imagen_mobile">
+                                    Quitar imagen
+                                </label>
+                            </div>
                             @endif
                         </div>
 
@@ -73,6 +79,12 @@
 
                             @if($banner->imagen_referencial)
                             <img src="{{ url($banner->imagen_referencial) }}" width="120" class="mt-2 img-thumbnail">
+                            <div class="form-check mt-2 p-0">
+                                <label>
+                                    <input type="checkbox" name="quitar_imagen[]" value="imagen_referencial">
+                                    Quitar imagen
+                                </label>
+                            </div>
                             @endif
                         </div>
 

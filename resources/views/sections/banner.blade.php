@@ -24,7 +24,7 @@ $hasContentBanner = $mostrarFormularioBanner && $banners->contains(function ($ba
             <div class="slider_item solo-banner {{ $key == 0 ? 'active' : '' }}">
 
                 <picture>
-                    <source media="(max-width: 768px)" srcset="{{ url($banner->imagen_mobile ?: 'assets/images/tienda_virtual/1080x1350px.png') }}">
+                    <source media="(max-width: 768px)" srcset="{{ url($banner->imagen_mobile ?: $banner->imagen ?: 'assets/images/tienda_virtual/1080x1350px.png') }}">
 
                     <img src="{{ url($banner->imagen ?: 'assets/images/tienda_virtual/2076x757px.png') }}" class="banner_full_img">
                 </picture>
@@ -96,7 +96,7 @@ $hasContentBanner = $mostrarFormularioBanner && $banners->contains(function ($ba
         <div class="slider_item solo-banner {{ $key == 0 ? 'active' : '' }}">
 
             <picture>
-                <source media="(max-width: 768px)" srcset="{{ url($banner->imagen_mobile ?: 'assets/images/tienda_virtual/1080x1350px.png') }}">
+                <source media="(max-width: 768px)" srcset="{{ url($banner->imagen_mobile ?: $banner->imagen ?: 'assets/images/tienda_virtual/1080x1350px.png') }}">
 
                 <img src="{{ url($banner->imagen ?: 'assets/images/tienda_virtual/2076x757px.png') }}" class="banner_full_img">
             </picture>

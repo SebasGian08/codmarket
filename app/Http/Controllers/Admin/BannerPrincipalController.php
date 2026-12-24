@@ -113,6 +113,20 @@ class BannerPrincipalController extends Controller
                 $imagenReferencial = uploadImageOptimized($request->file('imagen_referencial'), 'banners', 800);
             }
 
+            // "Quitar imagen" solo cuenta si no se subió otra en su lugar
+            $quitar = array_filter(
+                ['imagen_mobile', 'imagen_referencial'],
+                fn ($campo) => in_array($campo, (array) $request->input('quitar_imagen', []), true) && !$request->hasFile($campo)
+            );
+
+            if (in_array('imagen_mobile', $quitar, true)) {
+                $imagenMobile = null;
+            }
+
+            if (in_array('imagen_referencial', $quitar, true)) {
+                $imagenReferencial = null;
+            }
+
             $banner->update([
                 'titulo' => $request->solo_imagen ? null : $request->titulo,
                 'subtitulo' => $request->solo_imagen ? null : $request->subtitulo,
@@ -135,11 +149,11 @@ class BannerPrincipalController extends Controller
                 $this->deleteImage($imagenAnterior);
             }
 
-            if ($request->hasFile('imagen_mobile')) {
+            if ($request->hasFile('imagen_mobile') || in_array('imagen_mobile', $quitar, true)) {
                 $this->deleteImage($imagenMobileAnterior);
             }
 
-            if ($request->hasFile('imagen_referencial')) {
+            if ($request->hasFile('imagen_referencial') || in_array('imagen_referencial', $quitar, true)) {
                 $this->deleteImage($imagenReferencialAnterior);
             }
 
