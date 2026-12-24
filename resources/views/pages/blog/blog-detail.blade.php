@@ -70,7 +70,7 @@ $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
 
                         <li>
                             <i class="fal fa-calendar-alt"></i>
-                            {{ $blog->created_at->format('d M Y') }}
+                            {{ $blog->created_at->translatedFormat('d \d\e F \d\e Y') }}
                         </li>
 
                         <li>
@@ -116,9 +116,39 @@ $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
                     }, $blogContent);
                     $allowedBlogTags .= '<img>';
                 }
+                $blogContent = strip_tags($blogContent, $allowedBlogTags);
+
+                // Índice: se arma solo con los subtítulos (h2) del artículo
+                $blogIndice = [];
+                if (!$isBlogDetailOptionTwo) {
+                    $blogContent = preg_replace_callback('~<h2\b([^>]*)>(.*?)</h2>~is', function ($match) use (&$blogIndice) {
+                        $texto = trim(preg_replace('/\s+/u', ' ', strip_tags($match[2])));
+                        if ($texto === '') {
+                            return $match[0];
+                        }
+
+                        $ancla = 'seccion-' . (count($blogIndice) + 1);
+                        $blogIndice[$ancla] = $texto;
+                        $atributos = preg_replace('~\sid\s*=\s*("[^"]*"|\'[^\']*\')~i', '', $match[1]);
+
+                        return '<h2' . $atributos . ' id="' . $ancla . '">' . $match[2] . '</h2>';
+                    }, $blogContent);
+                }
                 @endphp
+
+                @if(count($blogIndice) >= 3)
+                <nav class="blog_indice" aria-labelledby="blogIndiceTitulo">
+                    <p class="blog_indice-titulo" id="blogIndiceTitulo">En este artículo</p>
+                    <ul>
+                        @foreach($blogIndice as $ancla => $texto)
+                        <li><a href="#{{ $ancla }}">{{ $texto }}</a></li>
+                        @endforeach
+                    </ul>
+                </nav>
+                @endif
+
                 <div class="blog_content mb_40">
-                    {!! strip_tags($blogContent, $allowedBlogTags) !!}
+                    {!! $blogContent !!}
                 </div>
 
             </div>
