@@ -5,15 +5,6 @@
     $portafolioClientes = $portafolios->map(fn ($portafolio) => trim($portafolio->cliente ?? ''));
     $portafolioUsarCliente = $portafolioClientes->every(fn ($cliente) => $cliente !== '')
         && $portafolioClientes->unique()->count() === $portafolios->count();
-
-    $portafolioIconos = [
-        'web' => 'fa-globe',
-        'marketing' => 'fa-bullhorn',
-        'software' => 'fa-laptop-code',
-        'facturacion' => 'fa-file-invoice',
-        'app' => 'fa-mobile',
-        'otros' => 'fa-folder-open',
-    ];
 @endphp
 
 <div class="portafolio_lista{{ $portafolios->count() === 1 ? ' portafolio_lista--unico' : '' }}">
@@ -29,12 +20,10 @@
         <div class="portafolio_lista_opciones">
             @foreach($portafolios as $portafolio)
             <button type="button" class="portafolio_lista_opcion{{ $loop->first ? ' is-active' : '' }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
-                <span class="portafolio_lista_icono" aria-hidden="true"><i class="far {{ $portafolioIconos[$portafolio->tipo] ?? 'fa-folder-open' }}"></i></span>
                 <span class="portafolio_lista_nombre">
                     <strong>{{ $portafolioUsarCliente ? $portafolio->cliente : $portafolio->titulo }}</strong>
                     <small>{{ \App\Models\Portafolio::TIPOS[$portafolio->tipo] ?? 'Proyecto' }}</small>
                 </span>
-                <i class="far fa-arrow-right portafolio_lista_flecha" aria-hidden="true"></i>
             </button>
             @endforeach
         </div>

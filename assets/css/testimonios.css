@@ -335,8 +335,7 @@
     width: 100%;
     min-height: 48px;
     align-items: center;
-    gap: 14px;
-    padding: 5px 14px 5px 6px;
+    padding: 5px 16px;
     overflow: hidden;
     border: 1px solid transparent;
     border-radius: 12px;
@@ -373,24 +372,6 @@
     opacity: .1;
 }
 
-.portafolio_lista_icono {
-    display: flex;
-    flex: 0 0 36px;
-    height: 36px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    background: #eef2f7;
-    color: #5b6b82;
-    font-size: 16px;
-    transition: background .25s, color .25s;
-}
-
-.portafolio_lista_opcion.is-active .portafolio_lista_icono {
-    background: var(--color-primario);
-    color: #fff;
-}
-
 .portafolio_lista_nombre {
     flex: 1;
     min-width: 0;
@@ -410,20 +391,6 @@
 .portafolio_lista_nombre small {
     color: #5b6678;
     font-size: 13px;
-}
-
-.portafolio_lista_flecha {
-    color: var(--color-primario);
-    font-size: 15px;
-    opacity: 0;
-    transform: translateX(-8px);
-    transition: opacity .25s, transform .25s;
-}
-
-.portafolio_lista_opcion:hover .portafolio_lista_flecha,
-.portafolio_lista_opcion.is-active .portafolio_lista_flecha {
-    opacity: 1;
-    transform: none;
 }
 
 .portafolio_lista button:focus-visible {

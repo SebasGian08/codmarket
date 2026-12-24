@@ -899,3 +899,18 @@ html[data-theme="dark"] .service-carousel-body p {
         padding: 0;
     }
 }
+
+/* En celular se asoma la siguiente tarjeta, para que se note que hay más */
+@media (max-width: 575px) {
+    .service-carousel-wrap {
+        margin-right: -15px;
+    }
+
+    .service-carousel .slick-list {
+        padding-right: 52px;
+    }
+
+    .service-carousel .slick-dots {
+        padding-right: 15px;
+    }
+}
