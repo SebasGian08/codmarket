@@ -1198,6 +1198,29 @@ html[data-theme="dark"] .stat-icon {
     }
 }
 
+/* detalle (artículos): títulos largos y ruta en una sola línea */
+.nosotros-banner--detalle .nosotros-banner-titulo {
+    max-width: 960px;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.nosotros-banner--detalle .service-breadcrumb {
+    display: flex;
+}
+
+.nosotros-banner--detalle .service-breadcrumb a {
+    flex-shrink: 0;
+}
+
+.nosotros-banner--detalle .service-breadcrumb strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 @media (max-width: 576px) {
     .nosotros-banner {
         padding: 40px 0 48px;

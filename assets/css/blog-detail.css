@@ -1230,3 +1230,14 @@ BLOG DETAIL - OPTION TWO
         font-size: 22px;
     }
 }
+
+/* con la franja de título encima no hace falta el espacio superior extra */
+.blog_details.blog_details--con-banner {
+    padding-top: 50px !important;
+}
+
+@media (max-width: 767px) {
+    .blog_details.blog_details--con-banner {
+        padding-top: 32px !important;
+    }
+}

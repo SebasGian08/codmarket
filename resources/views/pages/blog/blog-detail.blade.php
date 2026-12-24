@@ -11,10 +11,19 @@ $blogDetailOption = $config['blog_detalle_tipo'] ?? 'opcion_1';
 $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
 @endphp
 
-<section class="details_section blog_details clearfix">
+@if(!$isBlogDetailOptionTwo)
+@include('partials.page-banner', [
+    'prefijo' => 'blog',
+    'titulo' => $blog->title,
+    'rutaPadre' => ['texto' => 'Novedades', 'url' => route('blog.index')],
+])
+@endif
+
+<section class="details_section blog_details {{ $isBlogDetailOptionTwo ? '' : 'blog_details--con-banner' }} clearfix">
     <div class="container">
 
-        <div class="blog_detail_intro {{ $isBlogDetailOptionTwo ? 'blog_detail_intro--option-two' : '' }}">
+        @if($isBlogDetailOptionTwo)
+        <div class="blog_detail_intro blog_detail_intro--option-two">
             <nav class="blog_breadcrumb" aria-label="breadcrumb">
                 <a class="blog_breadcrumb-home" href="{{ route('home') }}" aria-label="Inicio">
                     <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
@@ -29,6 +38,7 @@ $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
             </nav>
             <!-- <span class="blog_detail_kicker">Conocimiento para tu negocio</span> -->
         </div>
+        @endif
 
         <div class="row justify-content-lg-between blog_detail_layout {{ $isBlogDetailOptionTwo ? 'blog_detail_layout--option-two' : '' }}">
 
@@ -70,11 +80,6 @@ $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
 
                     </ul>
                 </div>
-
-                {{-- TÍTULO --}}
-                <h1 class="item_title mb_25">
-                    {{ $blog->title }}
-                </h1>
 
                 {{-- RESUMEN --}}
                 @if($blog->excerpt)
