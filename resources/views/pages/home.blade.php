@@ -57,7 +57,6 @@ $homeH1 = $homeH1 ?: $brandName;
     </div>
 @endif
 
-
 @if($mostrarRubros == 1)
     <div class="scroll-reveal reveal-scale">{{-- Rubros: escala --}}
         @include('sections.rubros')
@@ -94,6 +93,18 @@ $homeH1 = $homeH1 ?: $brandName;
     </div>
 @endif
 
+@if($mostrarProductos == 1)
+    <div class="scroll-reveal">{{-- Productos: fade up --}}
+        @include('sections.products')
+    </div>
+@endif
+
+@if($mostrarProductosDestacados == 1)
+    <div class="scroll-reveal reveal-left">{{-- Productos destacados: izquierda --}}
+        @include('sections.products_destacados', ['productos' => $productosDestacados])
+    </div>
+@endif
+
 @if($mostrarMarcas == 1)
     <div class="scroll-reveal reveal-left">{{-- Marcas: deslizar desde izquierda --}}
         @include('sections.marcas')
@@ -106,22 +117,23 @@ $homeH1 = $homeH1 ?: $brandName;
     </div>
 @endif
 
-
-@if($mostrarProductos == 1)
-    <div class="scroll-reveal">{{-- Productos: fade up --}}
-        @include('sections.products')
-    </div>
+@if($mostrarPortafolio == 1)
+<div class="scroll-reveal">{{-- Portafolio: fade up --}}
+    @include('sections.portafolio')
+</div>
 @endif
 
-
-@if($mostrarProductosDestacados == 1)
-    <div class="scroll-reveal reveal-left">{{-- Productos destacados: izquierda --}}
-        @include('sections.products_destacados', ['productos' => $productosDestacados])
-    </div>
+@if($mostrarTestimonios == 1)
+<div class="scroll-reveal reveal-left">{{-- Testimonios: izquierda --}}
+    @include('sections.testimonios')
+</div>
 @endif
 
-
-
+@if($mostrarPreguntas == 1)
+    <div class="scroll-reveal reveal-right">{{-- Preguntas: derecha --}}
+        @include('sections.preguntas-frecuentes')
+    </div>
+@endif
 
 @if($mostrarCtaAyuda == 1)
 <div class="scroll-reveal">{{-- CTA Ayuda --}}
@@ -135,36 +147,16 @@ $homeH1 = $homeH1 ?: $brandName;
     </div>
 @endif
 
-@if($mostrarSuscripcion == 1)
-    <div class="scroll-reveal">{{-- Suscripción: fade up --}}
-        @include('sections.suscripcion')
-    </div>
-@endif
-
-
 @if($mostrarBlogs == 1)
     <div class="scroll-reveal">{{-- Blog: fade up --}}
         @include('sections.blog')
     </div>
 @endif
 
-@if($mostrarPreguntas == 1)
-    <div class="scroll-reveal reveal-right">{{-- Preguntas: derecha --}}
-        @include('sections.preguntas-frecuentes')
+@if($mostrarSuscripcion == 1)
+    <div class="scroll-reveal">{{-- Suscripción: fade up --}}
+        @include('sections.suscripcion')
     </div>
-@endif
-
-
-@if($mostrarPortafolio == 1)
-<div class="scroll-reveal">{{-- Portafolio: fade up --}}
-    @include('sections.portafolio')
-</div>
-@endif
-
-@if($mostrarTestimonios == 1)
-<div class="scroll-reveal reveal-left">{{-- Testimonios: izquierda --}}
-    @include('sections.testimonios')
-</div>
 @endif
 
     </div>
