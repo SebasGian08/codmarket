@@ -845,7 +845,13 @@ html[data-theme="dark"] .services_blob--3 {
 /* puntos */
 .service-carousel .slick-dots {
     position: static;
-    margin-top: 14px;
+    margin: 14px auto 0;
+    transform: none;
+}
+
+/* un solo punto = todas las tarjetas visibles, nada que deslizar */
+.service-carousel .slick-dots li:only-child {
+    display: none;
 }
 
 .service-carousel .slick-dots li {

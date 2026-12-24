@@ -1,6 +1,6 @@
 <section id="contacto" class="contact-option3-section">
     @php
-        $whatsappNumero = preg_replace('/[^0-9]/', '', $empresa->whatsapp ?? '');
+        $whatsappNumero = numeroWhatsapp($empresa->whatsapp ?? '');
         $whatsappMensaje = urlencode('Hola, vengo de la web. Quisiera solicitar más información.');
         $telefonoContacto = preg_replace('/[^0-9+]/', '', $empresa->telefono ?? '');
         $tipoDocumentoPersona = null;

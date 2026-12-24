@@ -86,6 +86,20 @@ if (!function_exists('limpiarTextoPlano')) {
     }
 }
 
+if (!function_exists('numeroWhatsapp')) {
+
+    /**
+     * Devuelve el número listo para enlaces de WhatsApp (solo dígitos).
+     * Los celulares peruanos de 9 dígitos reciben el código de país 51.
+     */
+    function numeroWhatsapp($numero)
+    {
+        $numero = preg_replace('/[^0-9]/', '', (string) $numero);
+
+        return preg_match('/^9\d{8}$/', $numero) ? '51' . $numero : $numero;
+    }
+}
+
 if (!function_exists('generarNombreDisponible')) {
 
     /**

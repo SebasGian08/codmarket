@@ -96,7 +96,7 @@
                                 <span class="contact-wizard__service-copy">
                                     <strong>{{ $service->nombre }}</strong>
                                     <small>
-                                        {{ \Illuminate\Support\Str::limit(strip_tags((string) ($service->descripcion_breve_portada ?: ($service->descripcion ?: 'Conoce más sobre este servicio y solicita información.'))), 100) }}
+                                        {{ limpiarTextoPlano($service->descripcion_breve_portada ?: ($service->descripcion ?: 'Conoce más sobre este servicio y solicita información.'), 100) }}
                                     </small>
                                 </span>
                                 <span class="contact-wizard__service-check" aria-hidden="true">

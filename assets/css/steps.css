@@ -283,6 +283,36 @@
     font-size: 32px;
     line-height: 1;
     transform: translateX(-50%);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.steps-opcion-4-card:hover .steps-opcion-4-icon {
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--color-primario) 35%, transparent);
+    transform: translate(-50%, -6px) scale(1.06);
+}
+
+.steps-opcion-4-card:hover .steps-opcion-4-icon i {
+    animation: steps-opcion-4-icono .6s ease;
+}
+
+@keyframes steps-opcion-4-icono {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-14deg) scale(1.1); }
+    60% { transform: rotate(10deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .steps-opcion-4-icon {
+        transition: none;
+    }
+
+    .steps-opcion-4-card:hover .steps-opcion-4-icon {
+        transform: translateX(-50%);
+    }
+
+    .steps-opcion-4-card:hover .steps-opcion-4-icon i {
+        animation: none;
+    }
 }
 
 .steps-opcion-4-card h3 {

@@ -89,7 +89,7 @@ $serviciosFooter = collect($services ?? []);
                         <li><a href="mailto:{{ $empresa->correo }}">Correo electrónico</a></li>
                         @endif
                         @if($empresa->whatsapp)
-                        <li><a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $empresa->whatsapp) }}">WhatsApp</a>
+                        <li><a href="https://wa.me/{{ numeroWhatsapp($empresa->whatsapp) }}">WhatsApp</a>
                         </li>
                         @endif
                     </ul>

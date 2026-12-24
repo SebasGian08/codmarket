@@ -263,7 +263,7 @@ return (int) $id;
                         </li> -->
 
                         @php
-                        $telefono = preg_replace('/[^0-9]/', '', $empresa->telefono ?? '');
+                        $telefono = numeroWhatsapp($empresa->telefono ?? '');
 
                         $mensaje = urlencode(
                         "Hola, quiero este producto:\n" .

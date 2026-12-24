@@ -9,7 +9,7 @@
         return trim($service->grupo ?? '');
     });
     $numeroWhatsapp = $empresa->whatsapp ?: $empresa->telefono;
-    $numeroWhatsappUrl = preg_replace('/[^0-9]/', '', $numeroWhatsapp ?? '');
+    $numeroWhatsappUrl = numeroWhatsapp($numeroWhatsapp ?? '');
     $numeroTelefono = $empresa->telefono ?? '';
     $numeroTelefonoUrl = preg_replace('/[^0-9+]/', '', $numeroTelefono);
     $facebookUrl = $empresa->facebook ?? false;

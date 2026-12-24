@@ -1,5 +1,5 @@
 @php
-$telefono = preg_replace('/[^0-9]/', '', $empresa->telefono ?? '');
+$telefono = numeroWhatsapp($empresa->telefono ?? '');
 $mensaje = urlencode('Hola, quisiera recibir ayuda y más información sobre sus productos.');
 @endphp
 

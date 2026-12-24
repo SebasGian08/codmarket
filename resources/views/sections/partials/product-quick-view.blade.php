@@ -1,6 +1,6 @@
 @php
 $telefonoWhatsApp = isset($empresa)
-    ? preg_replace('/\D+/', '', (string) (($empresa->whatsapp ?? null) ?: ($empresa->telefono ?? '')))
+    ? numeroWhatsapp(($empresa->whatsapp ?? null) ?: ($empresa->telefono ?? ''))
     : '';
 @endphp
 
