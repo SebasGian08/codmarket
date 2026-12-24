@@ -386,6 +386,29 @@
     outline-offset: -2px;
 }
 
+.portafolio_lista_enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    color: #0c1b3d;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.portafolio_lista_enlace i {
+    color: var(--color-primario);
+    transition: transform .25s;
+}
+
+.portafolio_lista_enlace:hover {
+    color: var(--color-primario);
+}
+
+.portafolio_lista_enlace:hover i {
+    transform: translateX(4px);
+}
+
 .portafolio_lista_visor {
     min-width: 0;
 }

@@ -35,6 +35,7 @@ $homeH1 = $homeH1 ?: $brandName;
     $mostrarClientes = $config['home_mostrar_clientes'] ?? 0;
     $mostrarCtaAyuda = $config['home_mostrar_cta_ayuda'] ?? 1;
     $mostrarTestimonios = $config['home_mostrar_testimonios'] ?? 1;
+    $mostrarPortafolio = $config['home_mostrar_portafolio'] ?? 1;
     $mostrarContacto = $config['home_mostrar_contacto'] ?? 1;
     $mostrarNosotros = $config['home_mostrar_nosotros'] ?? 1;
     $mostrarIndicadores = $config['home_mostrar_indicadores'] ?? 1;
@@ -153,6 +154,12 @@ $homeH1 = $homeH1 ?: $brandName;
     </div>
 @endif
 
+
+@if($mostrarPortafolio == 1)
+<div class="scroll-reveal">{{-- Portafolio: fade up --}}
+    @include('sections.portafolio')
+</div>
+@endif
 
 @if($mostrarTestimonios == 1)
 <div class="scroll-reveal reveal-left">{{-- Testimonios: izquierda --}}

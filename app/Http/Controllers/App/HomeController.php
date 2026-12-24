@@ -14,6 +14,7 @@ use App\Models\Empresa;
 use App\Models\Marca;
 use App\Models\Cliente;
 use App\Models\TrabajoRealizado;
+use App\Models\Portafolio;
 use App\Models\Rubro;
 use App\Models\PreguntaFrecuente;
 
@@ -123,6 +124,11 @@ class HomeController extends Controller
             ->orderBy('orden', 'asc')
             ->get();
 
+        $portafolios = Portafolio::where('estado', 1)
+            ->orderBy('created_at', 'desc')
+            ->take(6)
+            ->get();
+
         $rubros = Rubro::where('estado', 1)
             ->orderBy('orden', 'asc')
             ->get();
@@ -151,6 +157,7 @@ class HomeController extends Controller
             'promociones',
             'marcas',
             'trabajosRealizados',
+            'portafolios',
             'rubros',
             'clientes',
             'preguntas',
