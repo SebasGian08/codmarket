@@ -289,42 +289,34 @@
 
 }
 
-/* ============ CASOS DE ÉXITO - OPCIÓN 3 (LISTA + TARJETAS) ============ */
-.casos_lista_section {
+/* ============ PORTAFOLIO (LISTA + TARJETAS) ============ */
+.portafolio_lista_section {
     background: #fff;
 }
 
-.casos_lista {
+.portafolio_lista {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 70px;
     align-items: center;
 }
 
-.casos_lista .casos_lista_titulo {
+.portafolio_lista .portafolio_lista_titulo {
     margin: 0 0 10px;
     color: #0c1b3d;
-    font-size: clamp(30px, 3.6vw, 50px);
+    font-size: clamp(28px, 3vw, 42px);
     font-weight: 800;
     line-height: 1.1;
 }
 
-.casos_lista_descripcion,
-.casos_lista_descripcion p {
-    margin: 0;
-    color: #526079;
-    font-size: 17px;
-    line-height: 1.5;
-}
-
-.casos_lista_opciones {
+.portafolio_lista_opciones {
     max-height: 440px;
     margin-top: 32px;
     overflow-y: auto;
     border-top: 1px solid #d3deea;
 }
 
-.casos_lista .casos_lista_opcion {
+.portafolio_lista .portafolio_lista_opcion {
     position: relative;
     display: flex;
     width: 100%;
@@ -346,7 +338,7 @@
     transition: color .25s, padding .25s, box-shadow .25s;
 }
 
-.casos_lista .casos_lista_opcion::before {
+.portafolio_lista .portafolio_lista_opcion::before {
     content: '';
     position: absolute;
     top: 50%;
@@ -360,7 +352,7 @@
     transition: transform .25s;
 }
 
-.casos_lista .casos_lista_opcion::after {
+.portafolio_lista .portafolio_lista_opcion::after {
     content: '';
     flex: none;
     border-top: 7px solid transparent;
@@ -370,46 +362,46 @@
     transition: opacity .25s;
 }
 
-.casos_lista .casos_lista_opcion:hover,
-.casos_lista .casos_lista_opcion.is-active {
+.portafolio_lista .portafolio_lista_opcion:hover,
+.portafolio_lista .portafolio_lista_opcion.is-active {
     color: #0c1b3d;
 }
 
-.casos_lista .casos_lista_opcion.is-active {
+.portafolio_lista .portafolio_lista_opcion.is-active {
     padding-left: 30px;
     border-bottom-color: var(--color-primario);
     box-shadow: inset 0 -2px 0 var(--color-primario);
 }
 
-.casos_lista .casos_lista_opcion.is-active::before {
+.portafolio_lista .portafolio_lista_opcion.is-active::before {
     transform: none;
 }
 
-.casos_lista .casos_lista_opcion.is-active::after {
+.portafolio_lista .portafolio_lista_opcion.is-active::after {
     opacity: 1;
 }
 
-.casos_lista button:focus-visible {
+.portafolio_lista button:focus-visible {
     outline: 2px solid var(--color-primario);
     outline-offset: -2px;
 }
 
-.casos_lista_visor {
+.portafolio_lista_visor {
     min-width: 0;
 }
 
-.casos_lista_ventana {
+.portafolio_lista_ventana {
     overflow: hidden;
     border-radius: 18px;
 }
 
-.casos_lista_pista {
+.portafolio_lista_pista {
     display: flex;
     gap: 24px;
     transition: transform .5s ease;
 }
 
-.casos_lista_card {
+.portafolio_lista_card {
     display: flex;
     flex: 0 0 80%;
     flex-direction: column;
@@ -423,17 +415,17 @@
     transition: transform .5s ease, opacity .5s ease;
 }
 
-.casos_lista_card.is-active {
+.portafolio_lista_card.is-active {
     opacity: 1;
     transform: none;
     cursor: default;
 }
 
-.casos_lista--unico .casos_lista_card {
+.portafolio_lista--unico .portafolio_lista_card {
     flex-basis: 100%;
 }
 
-.casos_lista_imagen {
+.portafolio_lista_imagen {
     display: flex;
     height: 340px;
     align-items: center;
@@ -443,17 +435,17 @@
     font-size: 54px;
 }
 
-.casos_lista_imagen img {
+.portafolio_lista_imagen img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.casos_lista_texto {
+.portafolio_lista_texto {
     padding: 24px 28px 28px;
 }
 
-.casos_lista_texto h3 {
+.portafolio_lista_texto h3 {
     margin: 0 0 8px;
     color: #fff;
     font-size: 24px;
@@ -461,21 +453,21 @@
     line-height: 1.3;
 }
 
-.casos_lista_texto p {
+.portafolio_lista_texto p {
     margin: 0;
     color: #d5e0f0;
     font-size: 16px;
     line-height: 1.55;
 }
 
-.casos_lista_texto strong {
+.portafolio_lista_texto strong {
     display: block;
     margin-top: 12px;
     color: #fff;
     font-size: 14px;
 }
 
-.casos_lista_controles {
+.portafolio_lista_controles {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -483,13 +475,13 @@
     margin-top: 22px;
 }
 
-.casos_lista_puntos {
+.portafolio_lista_puntos {
     display: flex;
     flex-wrap: wrap;
 }
 
 /* Área de clic de 24px; el punto visible es el ::before */
-.casos_lista .casos_lista_punto {
+.portafolio_lista .portafolio_lista_punto {
     display: flex;
     min-width: 24px;
     height: 24px;
@@ -500,7 +492,7 @@
     background: transparent;
 }
 
-.casos_lista .casos_lista_punto::before {
+.portafolio_lista .portafolio_lista_punto::before {
     content: '';
     width: 10px;
     height: 10px;
@@ -509,21 +501,21 @@
     transition: width .25s, background .25s;
 }
 
-.casos_lista .casos_lista_punto.is-active {
+.portafolio_lista .portafolio_lista_punto.is-active {
     padding: 0 6px;
 }
 
-.casos_lista .casos_lista_punto.is-active::before {
+.portafolio_lista .portafolio_lista_punto.is-active::before {
     width: 34px;
     background: var(--color-primario);
 }
 
-.casos_lista_flechas {
+.portafolio_lista_flechas {
     display: flex;
     gap: 10px;
 }
 
-.casos_lista .casos_lista_flechas button {
+.portafolio_lista .portafolio_lista_flechas button {
     display: flex;
     width: 46px;
     height: 46px;
@@ -538,76 +530,171 @@
     transition: background .25s, color .25s;
 }
 
-.casos_lista .casos_lista_flechas button:hover {
+.portafolio_lista .portafolio_lista_flechas button:hover {
     background: var(--color-primario);
     color: #fff;
 }
 
 @media (max-width: 991px) {
-    .casos_lista {
+    .portafolio_lista {
         grid-template-columns: minmax(0, 1fr);
         gap: 32px;
     }
 }
 
 @media (max-width: 575px) {
-    .casos_lista_opciones {
+    .portafolio_lista_opciones {
         max-height: 300px;
         margin-top: 22px;
     }
 
-    .casos_lista .casos_lista_opcion {
+    .portafolio_lista .portafolio_lista_opcion {
         min-height: 58px;
         padding-top: 12px;
         padding-bottom: 12px;
         font-size: 17px;
     }
 
-    .casos_lista_pista {
+    .portafolio_lista_pista {
         gap: 14px;
     }
 
-    .casos_lista_card {
+    .portafolio_lista_card {
         flex-basis: 88%;
     }
 
-    .casos_lista_imagen {
+    .portafolio_lista_imagen {
         height: 220px;
     }
 
-    .casos_lista_texto {
+    .portafolio_lista_texto {
         padding: 18px 20px 22px;
     }
 
-    .casos_lista_texto h3 {
+    .portafolio_lista_texto h3 {
         font-size: 20px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .casos_lista_pista,
-    .casos_lista_card {
+    .portafolio_lista_pista,
+    .portafolio_lista_card {
         transition: none;
     }
 }
-/* ============ FIN CASOS DE ÉXITO - OPCIÓN 3 ============ */
+/* ============ FIN PORTAFOLIO ============ */
 
-/* ============ PÁGINA PORTAFOLIO ============ */
-.portafolio_page .success_case_card {
-    display: block;
-    color: #fff;
+/* ============ CASOS DE ÉXITO - OPCIÓN 3 (CITAS) ============ */
+.casos_citas_section {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
 }
 
-.portafolio_page .success_case_content h2 {
-    margin-bottom: 12px;
-    color: #fff;
-    font-size: 22px;
+/* Anillo decorativo */
+.casos_citas_section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -200px;
+    width: 360px;
+    height: 360px;
+    border: 76px solid var(--color-primario);
+    border-radius: 50%;
+    opacity: .09;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.casos_citas_section .container {
+    position: relative;
+}
+
+.casos_citas_section .casos_citas_titulo {
+    margin: 0 0 28px;
+    color: #0c1b3d;
+    font-size: clamp(26px, 2.6vw, 36px);
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
-.portafolio_page_vacio {
-    padding: 40px 0;
-    text-align: center;
+.casos_citas_lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 30px;
 }
-/* ============ FIN PÁGINA PORTAFOLIO ============ */
+
+.casos_cita {
+    margin: 0;
+    padding-top: 22px;
+    border-top: 1px solid #dde3ea;
+}
+
+.casos_cita blockquote,
+.casos_cita .casos_cita_texto {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #1c2536;
+    font-size: 17px;
+    font-style: normal;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.casos_cita--destacada {
+    grid-column: 1 / -1;
+    max-width: 800px;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.casos_cita--destacada blockquote,
+.casos_cita--destacada .casos_cita_texto {
+    margin-bottom: 18px;
+    padding-left: 20px;
+    border-left: 3px solid var(--color-primario);
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1.45;
+}
+
+.casos_cita figcaption strong {
+    display: block;
+    color: #0c1b3d;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.casos_cita figcaption span {
+    display: block;
+    margin-top: 2px;
+    color: #5b6678;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+    .casos_citas_lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575px) {
+    .casos_citas_section::before {
+        left: -290px;
+    }
+
+    .casos_citas_lista {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+    }
+
+    .casos_cita--destacada blockquote,
+    .casos_cita--destacada .casos_cita_texto {
+        font-size: 20px;
+    }
+}
+/* ============ FIN CASOS DE ÉXITO - OPCIÓN 3 ============ */

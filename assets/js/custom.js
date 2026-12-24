@@ -649,15 +649,15 @@
     });
   });
 
-  // casos de exito (lista + tarjetas) - start
+  // portafolio (lista + tarjetas) - start
   // --------------------------------------------------
-  $('.casos_lista').each(function () {
-    var $casos = $(this);
-    var $lista = $casos.find('.casos_lista_opciones');
-    var $opciones = $casos.find('.casos_lista_opcion');
-    var $puntos = $casos.find('.casos_lista_punto');
-    var $cards = $casos.find('.casos_lista_card');
-    var $pista = $casos.find('.casos_lista_pista');
+  $('.portafolio_lista').each(function () {
+    var $portafolio = $(this);
+    var $lista = $portafolio.find('.portafolio_lista_opciones');
+    var $opciones = $portafolio.find('.portafolio_lista_opcion');
+    var $puntos = $portafolio.find('.portafolio_lista_punto');
+    var $cards = $portafolio.find('.portafolio_lista_card');
+    var $pista = $portafolio.find('.portafolio_lista_pista');
     var actual = 0;
     var inicioX = null;
 
@@ -683,7 +683,7 @@
     $opciones.on('click', function () { mostrar($opciones.index(this)); });
     $puntos.on('click', function () { mostrar($puntos.index(this)); });
     $cards.on('click', function () { mostrar($cards.index(this)); });
-    $casos.find('[data-paso]').on('click', function () { mostrar(actual + Number($(this).data('paso'))); });
+    $portafolio.find('[data-paso]').on('click', function () { mostrar(actual + Number($(this).data('paso'))); });
 
     $pista.on('touchstart', function (e) { inicioX = e.originalEvent.touches[0].clientX; });
     $pista.on('touchend', function (e) {
@@ -696,7 +696,7 @@
     $(window).on('resize', function () { mostrar(actual); });
     mostrar(0);
   });
-  // casos de exito (lista + tarjetas) - end
+  // portafolio (lista + tarjetas) - end
   // --------------------------------------------------
 
   // clientes carousel - start
