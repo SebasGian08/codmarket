@@ -1,86 +1,53 @@
 @extends('layouts.appweb')
 
-@section('title', 'Portafolio - $empresa->nombre ?? 'Mi Empresa')
+@section('title', 'Portafolio - ' . ($empresa->nombre ?? 'Mi Empresa'))
 
 @section('content')
 
-<section class="idx-proy-section">
-    <div class="idx-wrap">
+<main class="portafolio_page">
+    @include('partials.page-banner', ['prefijo' => 'portafolio', 'titulo' => 'Portafolio'])
 
-        <!-- HEADER -->
-        <div class="text-center" style="margin-bottom: 50px;">
-            <div class="sec-titulo-eyebrow">~ Portafolio ~</div>
-            <h2 class="sec-titulo sec-titulo-claro">
-                Proyectos desarrollados para <span>clientes y empresas</span>
-            </h2>
-        </div>
+    <section class="sec_ptb_50 clearfix">
+        <div class="container maxw_1460">
 
-        <!-- GRID -->
-        <div class="idx-proy-grid">
-
-            @forelse($portafolios as $portafolio)
-
-            <a href="{{ $portafolio->url_demo ?? '#' }}" class="idx-proy-card">
-
-                <div class="idx-proy-img">
-                    @if($portafolio->imagen)
-                        <img src="{{ asset('storage/'.$portafolio->imagen) }}"
-                             alt="{{ $portafolio->titulo }}"
-                             loading="lazy">
-                    @else
-                        <div class="idx-proy-noimg">
-                            <i class="fas fa-code"></i>
+            <div class="row">
+                @forelse($portafolios as $portafolio)
+                @php
+                    $portafolioUrl = preg_match('~^https?://~i', $portafolio->url_demo ?? '') ? $portafolio->url_demo : null;
+                @endphp
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <{{ $portafolioUrl ? 'a' : 'div' }} class="success_case_card" @if($portafolioUrl) href="{{ $portafolioUrl }}" target="_blank" rel="noopener" @endif>
+                        <div class="success_case_image">
+                            @if($portafolio->imagen)
+                            <img src="{{ asset($portafolio->imagen) }}" alt="{{ $portafolio->titulo }}" loading="lazy">
+                            @endif
                         </div>
-                    @endif
+
+                        <div class="success_case_content">
+                            @if($portafolio->cliente)
+                            <span class="case_client">{{ $portafolio->cliente }}</span>
+                            @endif
+
+                            <h2>{{ $portafolio->titulo }}</h2>
+                            <p>{{ limpiarTextoPlano($portafolio->descripcion, 120) }}</p>
+                        </div>
+                    </{{ $portafolioUrl ? 'a' : 'div' }}>
                 </div>
-
-                <div class="idx-proy-body">
-
-                    <span class="idx-proy-cat">
-                        {{ ucfirst($portafolio->tipo) }}
-                    </span>
-
-                    <div class="idx-proy-title">
-                        {{ $portafolio->titulo }}
-                    </div>
-
-                    @if($portafolio->cliente)
-                    <div class="idx-proy-client">
-                        <i class="fas fa-building"></i>
-                        {{ $portafolio->cliente }}
-                    </div>
-                    @endif
-
-                    <div class="idx-proy-desc">
-                        {{ limpiarTextoPlano($portafolio->descripcion, 120) }}
-                    </div>
-
-                    <span class="idx-proy-link">
-                        Ver proyecto <i class="fas fa-arrow-right"></i>
-                    </span>
-
+                @empty
+                <div class="col-12">
+                    <p class="portafolio_page_vacio">Aún no hay proyectos publicados.</p>
                 </div>
-
-            </a>
-
-            @empty
-
-            <div style="color:white; text-align:center; width:100%;">
-                No hay portafolios registrados aún.
+                @endforelse
             </div>
 
-            @endforelse
+            @if($portafolios->hasPages())
+            <nav class="blog_archive_pagination" aria-label="Paginación del portafolio">
+                {{ $portafolios->links('pagination::bootstrap-4') }}
+            </nav>
+            @endif
 
         </div>
-
-        <!-- PAGINACIÓN -->
-        @if($portafolios->hasPages())
-        <div class="pagination-wrapper" style="margin-top: 40px; text-align:center;">
-            {{ $portafolios->links() }}
-        </div>
-        @endif
-
-    </div>
-</section>
+    </section>
+</main>
 
 @endsection
