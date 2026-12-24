@@ -338,7 +338,7 @@ $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
 
                                 <h3 class="item_title">
                                     <a href="{{ route('blog.show', $item->slug) }}">
-                                        {{ Str::limit($item->title, 55) }}
+                                        {{ Str::limit($item->title, 90) }}
                                     </a>
                                 </h3>
 
@@ -347,35 +347,6 @@ $isBlogDetailOptionTwo = $blogDetailOption === 'opcion_2';
                         </article>
 
                         @endforeach
-
-                    </div>
-
-                    @endif
-
-
-                    {{-- CATEGORÍA --}}
-                    @if($blog->category)
-
-                    <div class="sb_widget sb_category">
-
-                        <h3 class="sb_widget_title">
-                            Categoría
-                        </h3>
-
-                        <ul class="ul_li_block clearfix">
-
-                            <li>
-                                <a
-                                    href="{{ route('blog.index', ['category' => $blog->category->id_blogs_categories]) }}">
-                                    <span>
-                                        {{ $blog->category->name }}
-                                    </span>
-
-                                    <i class="fal fa-long-arrow-right"></i>
-                                </a>
-                            </li>
-
-                        </ul>
 
                     </div>
 
