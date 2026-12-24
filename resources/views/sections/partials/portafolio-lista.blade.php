@@ -10,7 +10,12 @@
 <div class="portafolio_lista{{ $portafolios->count() === 1 ? ' portafolio_lista--unico' : '' }}">
 
     <div class="portafolio_lista_info">
-        <h2 class="portafolio_lista_titulo">Proyectos desarrollados para clientes y empresas</h2>
+        @if(($config['seccion_portafolio_mostrar_encabezado'] ?? 1) == 1)
+        <h2 class="portafolio_lista_titulo">{{ $config['seccion_portafolio_titulo'] ?? 'Proyectos desarrollados para clientes y empresas' }}</h2>
+        @if(limpiarTextoPlano($config['seccion_portafolio_descripcion'] ?? '') !== '')
+        <div class="portafolio_lista_descripcion">{!! limpiarTextoEditor($config['seccion_portafolio_descripcion']) !!}</div>
+        @endif
+        @endif
 
         <div class="portafolio_lista_opciones">
             @foreach($portafolios as $portafolio)

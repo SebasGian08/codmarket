@@ -309,6 +309,18 @@
     line-height: 1.1;
 }
 
+.portafolio_lista_descripcion,
+.portafolio_lista_descripcion p {
+    margin: 0;
+    color: #526079;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.portafolio_lista_descripcion {
+    margin-top: 6px;
+}
+
 .portafolio_lista_opciones {
     max-height: 270px;
     margin-top: 16px;
