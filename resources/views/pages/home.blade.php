@@ -69,11 +69,6 @@ $homeH1 = $homeH1 ?: $brandName;
     </div>
 @endif
 
-@if($mostrarPromociones == 1)
-    <div class="scroll-reveal reveal-scale">{{-- Promociones: escala --}}
-        @include('sections.promociones')
-    </div>
-@endif
 
 @if($mostrarServicios == 1)
     <div class="scroll-reveal">{{-- Servicios: fade up --}}
@@ -90,6 +85,12 @@ $homeH1 = $homeH1 ?: $brandName;
 @if($mostrarSteps == 1)
     <div class="scroll-reveal reveal-right">{{-- Steps: derecha --}}
         @include('sections.steps')
+    </div>
+@endif
+
+@if($mostrarPromociones == 1)
+    <div class="scroll-reveal reveal-scale">{{-- Promociones: escala --}}
+        @include('sections.promociones')
     </div>
 @endif
 
