@@ -2709,7 +2709,7 @@ html[data-theme="dark"] .blog_section.blog_panel_section {
     position: relative;
     margin: 0 0 18px;
     padding-bottom: 16px;
-    color: color-mix(in srgb, var(--color-primario) 40%, #000);
+    color: #0f1f3d;
     font-size: clamp(34px, 3.8vw, 48px);
     font-weight: 700;
     line-height: 1.2;
